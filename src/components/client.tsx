@@ -218,8 +218,9 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
  * every layer; the keyframes are generated for the slide count. Reduced motion shows the
  * first still only.
  */
-const SLIDE_S = 4.5;
-const FADE_S = 1;
+const SLIDE_S = 5;
+const FADE_S = 1.8;
+const EASE = "cubic-bezier(0.45,0,0.55,1)";
 export type HeroSlide = { src: string; alt: string; project: string; /** Focal point of the project (object-position and zoom origin), so every screen crop keeps it in frame. */ position?: string; /** Focal point on phones, where the crop is a narrow vertical slice. */ mobilePosition?: string };
 export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
   const [paused, setPaused] = useState(false);
@@ -229,10 +230,16 @@ export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
   const show = pct(SLIDE_S);
   const gone = pct(SLIDE_S + FADE_S);
   const back = pct(cycle - FADE_S);
+  // The push-in runs at one constant speed for the whole time a slide is on screen,
+  // fade-in and fade-out included, so the motion never stalls or jumps mid-dissolve.
+  const S0 = 1.02;
+  const S1 = 1.12;
+  const onScreen = SLIDE_S + 2 * FADE_S;
+  const atLoop = (S0 + ((S1 - S0) * FADE_S) / onScreen).toFixed(4);
   const keyframes = `
-@keyframes hero-fade-${n}{0%,${show}{opacity:1}${gone},${back}{opacity:0}100%{opacity:1}}
-@keyframes hero-pan-${n}{0%{transform:scale(1.04)}${gone}{transform:scale(1.13)}${pct(SLIDE_S + FADE_S + 0.05)},${back}{transform:scale(1.03)}100%{transform:scale(1.04)}}
-@keyframes hero-cap-${n}{0%{opacity:0;transform:translateY(6px)}${pct(0.5)},${pct(SLIDE_S - FADE_S - 0.4)}{opacity:1;transform:none}${pct(SLIDE_S - FADE_S)},100%{opacity:0;transform:translateY(-4px)}}`;
+@keyframes hero-fade-${n}{0%,${show}{opacity:1;animation-timing-function:${EASE}}${gone},${back}{opacity:0;animation-timing-function:${EASE}}100%{opacity:1}}
+@keyframes hero-pan-${n}{0%{transform:scale(${atLoop})}${gone}{transform:scale(${S1})}${pct(SLIDE_S + FADE_S + 0.05)},${back}{transform:scale(${S0})}100%{transform:scale(${atLoop})}}
+@keyframes hero-cap-${n}{0%{opacity:0;transform:translateY(6px);animation-timing-function:ease-out}${pct(0.7)},${pct(SLIDE_S - FADE_S)}{opacity:1;transform:none;animation-timing-function:ease-in}${pct(SLIDE_S - FADE_S + 0.5)},100%{opacity:0;transform:translateY(-4px)}}`;
   const layer = (i: number) => {
     // Phase at t=0; +FADE_S keeps the last slide's fade-out before load.
     const phase = (((n - i) % n) * SLIDE_S + FADE_S) % cycle;
@@ -274,10 +281,9 @@ export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
         {slides.map((s, i) => (
           <p
             key={s.src}
-            className={`hero-slide absolute inset-0 flex items-center justify-end gap-2.5 font-mono text-xs tracking-wide text-white/85 uppercase ${i === 0 ? "" : "hero-slide-later"}`}
+            className={`hero-slide absolute inset-0 flex items-center justify-end font-mono text-xs tracking-wide text-white/85 uppercase ${i === 0 ? "" : "hero-slide-later"}`}
             style={n > 1 ? { ...layer(i), animationName: `hero-cap-${n}` } : undefined}
           >
-            <span className="h-px w-6 bg-lime" />
             {s.project}
           </p>
         ))}

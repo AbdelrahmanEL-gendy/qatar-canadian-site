@@ -20,9 +20,9 @@ export const company = {
  * the portfolio's black-and-white portraits until colour ones arrive.
  */
 export const team = [
-  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy-colour.webp" },
+  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy-bw.webp" },
   { name: "Abdullah Ghanem Al-Muhannadi", title: "Mr.", role: "Board of directors", photo: "/team/abdullah-al-muhannadi.webp" },
-  { name: "Ahmed Farid", title: "Dr.", role: "General manager", photo: "/team/ahmed-farid-colour.webp" },
+  { name: "Ahmed Farid", title: "Dr.", role: "General manager", photo: "/team/ahmed-farid-bw.webp" },
   { name: "Mahmoud Elgendy", title: "Mr.", role: "Board of directors", photo: "/team/mahmoud-elgendy.webp" },
 ];
 
