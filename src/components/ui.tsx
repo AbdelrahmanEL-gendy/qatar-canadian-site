@@ -1,0 +1,182 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ComponentProps, ReactNode } from "react";
+
+type Variant = "lime" | "white" | "dark" | "mist";
+
+/** Greengrow-style button: the label is doubled and rolls up on hover. */
+export function Button({
+  href,
+  children,
+  variant = "lime",
+  size = "md",
+  className = "",
+  ...rest
+}: {
+  href: string;
+  children: string;
+  variant?: Variant;
+  size?: "sm" | "md";
+  className?: string;
+} & Omit<ComponentProps<typeof Link>, "href" | "children">) {
+  return (
+    <Link
+      href={href}
+      className={`btn btn-${variant} ${size === "sm" ? "btn-sm" : ""} ${className}`}
+      {...rest}
+    >
+      <RollLabel>{children}</RollLabel>
+    </Link>
+  );
+}
+
+export function RollLabel({ children }: { children: string }) {
+  return (
+    <span className="btn-roll">
+      <span>{children}</span>
+      <span aria-hidden="true">{children}</span>
+    </span>
+  );
+}
+
+export { Reveal } from "./reveal";
+
+/**
+ * Horizontal lockup of the company's own logo: the maroon ring and maple leaf
+ * cut from the original artwork (public/brand/qcc-mark.png), with the name and
+ * the "Green Environment" line set in type so they stay legible at header size.
+ * The full stacked original is public/brand/qcc-logo.png.
+ */
+export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const dark = tone === "dark";
+  return (
+    <span className="inline-flex items-center gap-3">
+      <span className={dark ? "contents" : "grid place-items-center rounded-xs bg-white p-1.5"}>
+        <Image src="/brand/qcc-mark.png" alt="" width={366} height={297} className="h-9 w-auto" priority={dark} />
+      </span>
+      <span className="flex flex-col leading-none">
+        <span className={`text-[1.0625rem] font-extrabold tracking-[0.01em] uppercase ${dark ? "text-brand-maroon" : "text-white"}`}>
+          Qatar Canadian Co.
+        </span>
+        <span className={`mt-1.5 text-[0.5625rem] font-semibold tracking-[0.16em] uppercase ${dark ? "text-brand-green" : "text-lime"}`}>
+          Green Environment
+        </span>
+      </span>
+    </span>
+  );
+}
+
+type IconName = "leaf" | "compass" | "wrench" | "arrow-left" | "arrow-right" | "plus" | "phone" | "pause" | "play" | "menu" | "close" | "arrow-up-right" | "chevron-down" | "expand";
+
+export function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
+  const common = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.5,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    className,
+    "aria-hidden": true,
+  };
+  switch (name) {
+    case "leaf":
+      return (
+        <svg {...common}>
+          <path d="M5 19c0-8 5-13.5 14-14-.3 9-5.8 14.2-13.4 14.2" />
+          <path d="M5.5 19.5 14 11" />
+        </svg>
+      );
+    case "compass":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="5" r="1.8" />
+          <path d="m11 6.6-5.5 13M13 6.6l5.5 13M7.6 14.6h8.8" />
+        </svg>
+      );
+    case "wrench":
+      return (
+        <svg {...common}>
+          <path d="M14.7 6.3a4 4 0 0 0 5.2 5.2l-8.7 8.7a2 2 0 0 1-2.9-2.9l8.7-8.7a4 4 0 0 1-2.3-2.3Z" />
+          <path d="m16.5 4 3.5 3.5" />
+        </svg>
+      );
+    case "arrow-left":
+      return (
+        <svg {...common}>
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+      );
+    case "arrow-right":
+      return (
+        <svg {...common}>
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      );
+    case "arrow-up-right":
+      return (
+        <svg {...common}>
+          <path d="M7 17 17 7M8 7h9v9" />
+        </svg>
+      );
+    case "chevron-down":
+      return (
+        <svg {...common}>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      );
+    case "expand":
+      return (
+        <svg {...common}>
+          <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+        </svg>
+      );
+    case "plus":
+      return (
+        <svg {...common}>
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      );
+    case "phone":
+      return (
+        <svg {...common}>
+          <path d="M5 4h3.5l1.5 4-2 1.3a10 10 0 0 0 6.7 6.7l1.3-2 4 1.5V19a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
+        </svg>
+      );
+    case "pause":
+      return (
+        <svg {...common} fill="currentColor" stroke="none">
+          <rect x="6" y="5" width="4" height="14" rx="0.5" />
+          <rect x="14" y="5" width="4" height="14" rx="0.5" />
+        </svg>
+      );
+    case "play":
+      return (
+        <svg {...common} fill="currentColor" stroke="none">
+          <path d="M7 5.5v13a.5.5 0 0 0 .77.42l10-6.5a.5.5 0 0 0 0-.84l-10-6.5A.5.5 0 0 0 7 5.5Z" />
+        </svg>
+      );
+    case "menu":
+      return (
+        <svg {...common}>
+          <path d="M4 8h16M4 16h16" />
+        </svg>
+      );
+    case "close":
+      return (
+        <svg {...common}>
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      );
+  }
+}
+
+/** Mono label + value row used on project cards and detail pages. */
+export function SpecRow({ label, value, dark = false }: { label: string; value: ReactNode; dark?: boolean }) {
+  return (
+    <div className={`border-b pb-3 ${dark ? "rule-dark" : "rule"}`}>
+      <dt className={`t-label ${dark ? "text-sage-300" : "text-sage-600"}`}>{label}</dt>
+      <dd className="mt-1.5">{value}</dd>
+    </div>
+  );
+}

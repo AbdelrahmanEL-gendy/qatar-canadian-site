@@ -1,0 +1,457 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Icon, Logo, RollLabel } from "./ui";
+import { submitEnquiry } from "@/app/actions";
+import type { EnquiryState } from "@/lib/enquiry";
+import type { NavItem } from "@/content/site";
+
+/* ---------- Header ---------- */
+
+const navLinkClass =
+  "relative py-2 text-[0.875rem] font-medium text-forest-900 transition-colors hover:text-forest-700 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-forest-900";
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Desktop nav item with a hover / focus / click dropdown (disclosure pattern). */
+function NavMenu({ item, pathname }: { item: NavItem & { menu: NonNullable<NavItem["menu"]> }; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+  const show = () => {
+    window.clearTimeout(timer.current);
+    setOpen(true);
+  };
+  const hide = (delay = 160) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(false), delay);
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const twoCol = item.menu.links.length > 5;
+
+  return (
+    <li
+      className="relative"
+      onMouseEnter={show}
+      onMouseLeave={() => hide()}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      }}
+    >
+      <span className="flex items-center gap-0.5">
+        <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={navLinkClass}>
+          {item.label}
+        </Link>
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={`${item.label} menu`}
+          onClick={() => setOpen((v) => !v)}
+          className="grid h-7 w-6 place-items-center rounded-xs text-forest-900 transition-colors hover:bg-sage-100"
+        >
+          <Icon name="chevron-down" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+        </button>
+      </span>
+      <div
+        id={panelId}
+        data-open={open}
+        className="invisible absolute top-full left-1/2 -translate-x-1/2 translate-y-1 pt-[1.375rem] opacity-0 transition-[opacity,transform,visibility] duration-200 ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100 motion-reduce:transition-none"
+      >
+        <div className={`rounded-sm bg-white p-2 shadow-[0_1px_2px_rgb(11_33_23/0.06),0_18px_40px_-16px_rgb(11_33_23/0.35)] ${twoCol ? "w-[40rem]" : "w-[22rem]"}`}>
+          <ul className={`grid gap-px ${twoCol ? "grid-cols-2" : ""}`}>
+            {item.menu.links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => hide(0)}
+                  aria-current={pathname === l.href ? "page" : undefined}
+                  className="block rounded-xs px-4 py-3 transition-colors hover:bg-sage-100 aria-[current=page]:bg-sage-100"
+                >
+                  <span className="block text-[0.9375rem] leading-tight font-semibold text-forest-900">{l.label}</span>
+                  {l.note && <span className="mt-1 block text-[0.8125rem] leading-snug text-sage-700">{l.note}</span>}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="rule mt-2 flex flex-wrap gap-x-6 gap-y-2 border-t px-4 pt-3 pb-2">
+            {item.menu.footer.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => hide(0)}
+                className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-forest-800 transition-colors hover:text-forest-950"
+              >
+                {l.label}
+                <Icon name="arrow-right" className="h-4 w-4" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; href: string } }) {
+  const [open, setOpen] = useState(false);
+  const [sub, setSub] = useState<string | null>(null);
+  const pathname = usePathname();
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    // Close the mobile menu whenever the route changes.
+    setMenuPath(pathname);
+    setOpen(false);
+    setSub(null);
+  }
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="intro-down absolute inset-x-0 top-5 z-50" style={{ ["--intro-delay" as string]: "100ms" }}>
+      <div className="mx-auto w-[min(86.5rem,calc(100%-2.5rem))]">
+        <div className="relative flex h-[4.25rem] items-center justify-between rounded-sm bg-white py-3 pr-3 pl-5 shadow-[0_1px_2px_rgb(11_33_23/0.06),0_8px_24px_-12px_rgb(11_33_23/0.18)] md:pl-7">
+          <Link href="/" aria-label="Qatar Canadian Co., home">
+            <Logo />
+          </Link>
+          <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
+            <ul className="flex items-center gap-7 xl:gap-8">
+              {nav.map((item) =>
+                item.menu ? (
+                  <NavMenu key={item.href} item={item as NavItem & { menu: NonNullable<NavItem["menu"]> }} pathname={pathname} />
+                ) : (
+                  <li key={item.href}>
+                    <Link href={item.href} aria-current={isActive(pathname, item.href) ? "page" : undefined} className={navLinkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ),
+              )}
+            </ul>
+          </nav>
+          <div className="flex items-center gap-2">
+            <Link href={cta.href} className="btn btn-lime btn-sm hidden sm:inline-flex">
+              <RollLabel>{cta.label}</RollLabel>
+            </Link>
+            <button
+              type="button"
+              className="grid h-11 w-11 place-items-center rounded-xs bg-sage-100 text-forest-900 lg:hidden"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => setOpen((v) => !v)}
+            >
+              <Icon name={open ? "close" : "menu"} />
+            </button>
+          </div>
+        </div>
+        <div
+          id="mobile-nav"
+          hidden={!open}
+          className="mt-2 max-h-[calc(100svh-8rem)] overflow-y-auto overscroll-contain rounded-sm bg-white p-5 shadow-[0_12px_32px_-16px_rgb(11_33_23/0.3)] lg:hidden"
+        >
+          <ul className="divide-y divide-sage-200">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <div className="flex items-center justify-between">
+                  <Link href={item.href} className="block flex-1 py-3.5 text-lg font-semibold text-forest-900">
+                    {item.label}
+                  </Link>
+                  {item.menu && (
+                    <button
+                      type="button"
+                      aria-expanded={sub === item.href}
+                      aria-controls={`m-${item.href.slice(1)}`}
+                      aria-label={`Show ${item.label.toLowerCase()} pages`}
+                      onClick={() => setSub((v) => (v === item.href ? null : item.href))}
+                      className="grid h-10 w-10 place-items-center rounded-xs text-forest-900 hover:bg-sage-100"
+                    >
+                      <Icon name="chevron-down" className={`h-4 w-4 transition-transform ${sub === item.href ? "rotate-180" : ""}`} />
+                    </button>
+                  )}
+                </div>
+                {item.menu && (
+                  <ul id={`m-${item.href.slice(1)}`} hidden={sub !== item.href} className="pb-3">
+                    {[...item.menu.links, ...item.menu.footer].map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} className="block py-2 pl-3 text-[0.9375rem] text-sage-700 hover:text-forest-900">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <Link href={cta.href} className="btn btn-lime mt-4 w-full sm:hidden">
+            <RollLabel>{cta.label}</RollLabel>
+          </Link>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/* ---------- Hero background with pause control ---------- */
+
+export function HeroMedia({ src, alt }: { src: string; alt: string }) {
+  const [paused, setPaused] = useState(false);
+  return (
+    <>
+      <div className="absolute inset-0 overflow-hidden">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority
+          sizes="100vw"
+          quality={85}
+          className="hero-drift object-cover"
+          data-paused={paused}
+        />
+      </div>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-pressed={paused}
+        aria-label={paused ? "Play background motion" : "Pause background motion"}
+        className="intro absolute top-[6.75rem] right-5 z-10 grid h-10 w-10 place-items-center rounded-xs text-lime transition-colors hover:bg-white/10 sm:right-[max(1.25rem,calc((100%-86.5rem)/2+1.25rem))] motion-reduce:hidden md:top-auto md:bottom-[4.25rem]"
+        style={{ ["--intro-delay" as string]: "700ms" }}
+      >
+        <Icon name={paused ? "play" : "pause"} className="h-6 w-6" />
+      </button>
+    </>
+  );
+}
+
+/* ---------- Horizontal slider (services) ---------- */
+
+export function Slider({ children, label }: { children: ReactNode; label: string }) {
+  const track = useRef<HTMLUListElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+
+  const update = () => {
+    const el = track.current;
+    if (!el) return;
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+  };
+  useEffect(update, []);
+
+  const step = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector("li");
+    const w = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * w, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+
+  return (
+    <div>
+      <ul
+        ref={track}
+        onScroll={update}
+        aria-label={label}
+        className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [--gutter:max(1.25rem,calc((100%-86.5rem)/2+1.25rem))] [padding-inline:var(--gutter)] [scroll-padding-inline:var(--gutter)]"
+      >
+        {children}
+      </ul>
+      <div className="container-site mt-8 flex gap-2">
+        <SliderButton dir="left" disabled={edge.start} onClick={() => step(-1)} />
+        <SliderButton dir="right" disabled={edge.end} onClick={() => step(1)} />
+      </div>
+    </div>
+  );
+}
+
+function SliderButton({ dir, disabled, onClick }: { dir: "left" | "right"; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={dir === "left" ? "Previous" : "Next"}
+      className="grid h-11 w-11 place-items-center rounded-xs bg-mist text-forest-900 transition-colors hover:bg-sage-300 disabled:cursor-default disabled:opacity-45 disabled:hover:bg-mist"
+    >
+      <Icon name={dir === "left" ? "arrow-left" : "arrow-right"} className="h-4 w-4" />
+    </button>
+  );
+}
+
+/* ---------- Carousel with dots (programmes) ---------- */
+
+export function DotCarousel({ children, count, label }: { children: ReactNode; count: number; label: string }) {
+  const track = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState(0);
+
+  const onScroll = () => {
+    const el = track.current;
+    if (!el) return;
+    const items = Array.from(el.children) as HTMLElement[];
+    const left = el.scrollLeft;
+    let best = 0;
+    items.forEach((it, i) => {
+      if (Math.abs(it.offsetLeft - el.offsetLeft - left - parseFloat(getComputedStyle(el).paddingLeft)) <
+        Math.abs(items[best].offsetLeft - el.offsetLeft - left - parseFloat(getComputedStyle(el).paddingLeft)))
+        best = i;
+    });
+    setActive(best);
+  };
+
+  const go = (i: number) => {
+    const el = track.current;
+    const item = el?.children[i] as HTMLElement | undefined;
+    if (!el || !item) return;
+    el.scrollTo({
+      left: item.offsetLeft - el.offsetLeft - parseFloat(getComputedStyle(el).paddingLeft),
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <div>
+      <ul
+        ref={track}
+        onScroll={onScroll}
+        aria-label={label}
+        className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [--gutter:max(1.25rem,calc((100%-86.5rem)/2+1.25rem))] [padding-inline:var(--gutter)] [scroll-padding-inline:var(--gutter)]"
+      >
+        {children}
+      </ul>
+      <div className="mt-8 flex justify-center gap-1" role="group" aria-label="Choose a programme">
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => go(i)}
+            aria-label={`Show programme ${i + 1} of ${count}`}
+            aria-current={active === i}
+            className="group grid h-8 w-8 place-items-center"
+          >
+            <span className="block h-2 w-2 rounded-[1px] bg-white/45 transition-all duration-300 group-hover:bg-white/80 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-white" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Enquiry form ---------- */
+
+export function EnquiryForm({ enquiryTypes }: { enquiryTypes: string[] }) {
+  const [state, formAction, pending] = useActionState(submitEnquiry, { status: "idle" } as EnquiryState);
+  const errors = state.status === "error" ? state.errors : {};
+
+  if (state.status === "preview") {
+    return (
+      <div role="status" className="flex h-full flex-col justify-center py-16">
+        <p className="t-h5 text-forest-900">This preview cannot send enquiries yet.</p>
+        <p className="mt-3 max-w-[46ch] text-sage-700">
+          The form checks out, but nothing was delivered. To reach the team, call{" "}
+          <a className="font-semibold text-forest-900 underline underline-offset-4" href="tel:+97455699002">
+            +974 5569 9002
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+
+  if (state.status === "sent") {
+    return (
+      <div role="status" className="flex h-full flex-col justify-center py-16">
+        <p className="t-h5 text-forest-900">Thank you. Your request is with our team.</p>
+        <p className="mt-3 max-w-[46ch] text-sage-700">
+          Our projects team will contact you about the next steps. For anything urgent, call{" "}
+          <a className="font-semibold text-forest-900 underline underline-offset-4" href="tel:+97455699002">
+            +974 5569 9002
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form action={formAction} noValidate className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
+      <Field label="Name" name="name" error={errors.name}>
+        <input id="name" name="name" autoComplete="name" placeholder="Your full name" className="field" aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} defaultValue={state.values?.name} />
+      </Field>
+      <Field label="Email address" name="email" error={errors.email}>
+        <input id="email" name="email" type="email" autoComplete="email" placeholder="name@company.qa" className="field" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} defaultValue={state.values?.email} />
+      </Field>
+      <Field label="Phone number" name="phone" error={errors.phone}>
+        <input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="+974 0000 0000" className="field" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-error" : undefined} defaultValue={state.values?.phone} />
+      </Field>
+      <Field label="Enquiry type" name="type" error={errors.type}>
+        <select id="type" name="type" className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%2311291e%22 stroke-width=%221.5%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10" aria-invalid={!!errors.type} defaultValue={state.values?.type ?? ""}>
+          <option value="" disabled>
+            Select one
+          </option>
+          {enquiryTypes.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Company (optional)" name="company" wide>
+        <input id="company" name="company" autoComplete="organization" placeholder="Company or project name" className="field" defaultValue={state.values?.company} />
+      </Field>
+      <Field label="Message" name="message" error={errors.message} wide>
+        <textarea id="message" name="message" rows={6} placeholder="Site location, area, scope and programme" className="field min-h-40 resize-y" aria-invalid={!!errors.message} aria-describedby={errors.message ? "message-error" : undefined} defaultValue={state.values?.message} />
+      </Field>
+      <div className="sm:col-span-2">
+        <button type="submit" disabled={pending} className="btn btn-lime w-full disabled:opacity-70">
+          <RollLabel>{pending ? "Sending…" : "Submit request"}</RollLabel>
+        </button>
+        {state.status === "error" && (
+          <p role="alert" className="mt-3 text-sm text-[#a33a2b]">
+            Please fix the highlighted fields and send again.
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function Field({ label, name, error, wide, children }: { label: string; name: string; error?: string; wide?: boolean; children: ReactNode }) {
+  return (
+    <div className={wide ? "sm:col-span-2" : undefined}>
+      <label htmlFor={name} className="t-label mb-2 block text-forest-900">
+        {label}
+      </label>
+      {children}
+      {error && (
+        <p id={`${name}-error`} className="mt-1.5 text-sm text-[#a33a2b]">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Footer year (kept client-side for Cache Components) ---------- */
+
+const noSubscribe = () => () => {};
+export function Year() {
+  const year = useSyncExternalStore(noSubscribe, () => new Date().getFullYear(), () => null);
+  return <>{year ?? ""}</>;
+}
+
+export { Logo };
