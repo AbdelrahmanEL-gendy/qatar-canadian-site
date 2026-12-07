@@ -14,11 +14,15 @@ export const company = {
   phoneHref: "tel:+97455699002",
 };
 
-/** Board of directors, from the portfolio's "The Team" page (PDF p.4); roles from its org chart. */
+/**
+ * Board of directors, from the portfolio's "The Team" page (PDF p.4); roles from its org chart.
+ * Colour photos for Hazem and Ahmed come from the Drive "BOARD TEAM" folder; the other two are
+ * the portfolio's black-and-white portraits until colour ones arrive.
+ */
 export const team = [
+  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy-colour.webp" },
   { name: "Abdullah Ghanem Al-Muhannadi", title: "Mr.", role: "Board of directors", photo: "/team/abdullah-al-muhannadi.webp" },
-  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy.webp" },
-  { name: "Ahmed Farid", title: "Dr.", role: "General manager", photo: "/team/ahmed-farid.webp" },
+  { name: "Ahmed Farid", title: "Dr.", role: "General manager", photo: "/team/ahmed-farid-colour.webp" },
   { name: "Mahmoud Elgendy", title: "Mr.", role: "Board of directors", photo: "/team/mahmoud-elgendy.webp" },
 ];
 

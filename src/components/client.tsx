@@ -129,10 +129,10 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
       <div className="mx-auto w-[min(86.5rem,calc(100%-2.5rem))]">
         <div className="grid h-[4.25rem] grid-cols-[1fr_auto] items-center gap-6 rounded-sm bg-white py-3 pr-3 pl-5 shadow-[0_1px_2px_rgb(11_33_23/0.06),0_8px_24px_-12px_rgb(11_33_23/0.18)] md:pl-6 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
           <Link href="/" aria-label="Qatar Canadian Co., home" className="justify-self-start">
-            <Logo />
+            <Logo priority />
           </Link>
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-6 xl:gap-9">
+            <ul className="flex items-center gap-4 xl:gap-6">
               {nav.map((item) =>
                 item.menu ? (
                   <NavMenu key={item.href} item={item as NavItem & { menu: NonNullable<NavItem["menu"]> }} pathname={pathname} />
@@ -213,37 +213,70 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
 /* ---------- Hero background with pause control ---------- */
 
 /**
- * Hero background: drone stills cross-fading with a steady push-in, so the hero
- * reads as aerial footage. One CSS cycle (SLIDE_S per still) drives every layer;
- * each layer is offset by its delay. Reduced motion shows the first still only.
+ * Hero background: a short reel of project stills, each pushing in like drone footage and
+ * cross-fading into the next, with the project named in the corner. One CSS cycle drives
+ * every layer; the keyframes are generated for the slide count. Reduced motion shows the
+ * first still only.
  */
-const SLIDE_S = 6;
-export function HeroMedia({ slides }: { slides: { src: string; alt: string }[] }) {
+const SLIDE_S = 4.5;
+const FADE_S = 1;
+export type HeroSlide = { src: string; alt: string; project: string; /** object-position for the crop */ position?: string };
+export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
   const [paused, setPaused] = useState(false);
   const n = slides.length;
   const cycle = n * SLIDE_S;
+  const pct = (s: number) => `${((s / cycle) * 100).toFixed(3)}%`;
+  const show = pct(SLIDE_S);
+  const gone = pct(SLIDE_S + FADE_S);
+  const back = pct(cycle - FADE_S);
+  const keyframes = `
+@keyframes hero-fade-${n}{0%,${show}{opacity:1}${gone},${back}{opacity:0}100%{opacity:1}}
+@keyframes hero-pan-${n}{0%{transform:scale(1.1) translate(1.2%,0.5%)}${gone}{transform:scale(1.22) translate(-2.4%,-1.1%)}${pct(SLIDE_S + FADE_S + 0.05)},${back}{transform:scale(1.08) translate(1.6%,0.8%)}100%{transform:scale(1.1) translate(1.2%,0.5%)}}
+@keyframes hero-cap-${n}{0%{opacity:0;transform:translateY(6px)}${pct(0.5)},${pct(SLIDE_S - FADE_S - 0.4)}{opacity:1;transform:none}${pct(SLIDE_S - FADE_S)},100%{opacity:0;transform:translateY(-4px)}}`;
+  const layer = (i: number) => {
+    // Phase at t=0; +FADE_S keeps the last slide's fade-out before load.
+    const phase = (((n - i) % n) * SLIDE_S + FADE_S) % cycle;
+    return { animationDelay: `-${phase}s`, animationDuration: `${cycle}s` };
+  };
   return (
     <>
-      <div className="absolute inset-0 overflow-hidden" data-paused={paused} style={{ ["--hero-cycle" as string]: `${cycle}s` }}>
-        {slides.map((s, i) => {
-          // Phase of this layer at t=0; the +1.2s keeps the last layer's fade-out before load.
-          const phase = (((n - i) % n) * SLIDE_S + 1.2) % cycle;
-          const delay = { animationDelay: `-${phase}s` };
-          return (
-            <div key={s.src} className={`hero-slide absolute inset-0 ${i === 0 ? "" : "hero-slide-later"}`} style={n > 1 ? delay : undefined}>
-              <Image
-                src={s.src}
-                alt={i === 0 ? s.alt : ""}
-                fill
-                priority={i === 0}
-                sizes="100vw"
-                quality={85}
-                className="hero-pan object-cover"
-                style={n > 1 ? delay : undefined}
-              />
-            </div>
-          );
-        })}
+      <style>{keyframes}</style>
+      <div className="absolute inset-0 overflow-hidden" data-paused={paused}>
+        {slides.map((s, i) => (
+          <div
+            key={s.src}
+            className={`hero-slide absolute inset-0 ${i === 0 ? "" : "hero-slide-later"}`}
+            style={n > 1 ? { ...layer(i), animationName: `hero-fade-${n}` } : undefined}
+          >
+            <Image
+              src={s.src}
+              alt={i === 0 ? s.alt : ""}
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              quality={85}
+              className="hero-pan object-cover"
+              style={{ objectPosition: s.position, ...(n > 1 && { ...layer(i), animationName: `hero-pan-${n}` }) }}
+            />
+          </div>
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        data-paused={paused}
+        className="intro pointer-events-none absolute right-[max(4.5rem,calc((100%-86.5rem)/2+4.5rem))] bottom-[4.25rem] z-10 hidden h-10 w-72 md:block"
+        style={{ ["--intro-delay" as string]: "700ms" }}
+      >
+        {slides.map((s, i) => (
+          <p
+            key={s.src}
+            className={`hero-slide absolute inset-0 flex items-center justify-end gap-2.5 font-mono text-xs tracking-wide text-white/85 uppercase ${i === 0 ? "" : "hero-slide-later"}`}
+            style={n > 1 ? { ...layer(i), animationName: `hero-cap-${n}` } : undefined}
+          >
+            <span className="h-px w-6 bg-lime" />
+            {s.project}
+          </p>
+        ))}
       </div>
       <button
         type="button"

@@ -14,9 +14,13 @@ export function Hero() {
     <section className="on-dark relative isolate h-[100svh] max-h-[56.25rem] min-h-[40rem] overflow-hidden bg-forest-950 text-white">
       <HeroMedia
         slides={[
-          { src: "/images/hero.webp", alt: "Aerial panorama of the Qatar Racing & Equestrian Club after Qatar Canadian's landscape works" },
-          { src: "/images/hero-2.webp", alt: "The QREC racecourse and turf infield with the Aspire Tower behind" },
-          { src: "/images/hero-3.webp", alt: "Wide aerial of the QREC racecourse beside the highway" },
+          { src: "/images/hero.webp", project: "Qatar Racing & Equestrian Club", alt: "Aerial panorama of the Qatar Racing & Equestrian Club after Qatar Canadian's landscape works" },
+          { src: "/gallery/al-maha-island/02.webp", project: "Al Maha Island, Lusail", alt: "" },
+          { src: "/gallery/al-bidda-park/pf-01.webp", project: "Al-Bidaa Park", alt: "" },
+          { src: "/images/hero-2.webp", project: "Qatar Racing & Equestrian Club", alt: "" },
+          { src: "/gallery/al-sadd-stadium/pf-02.webp", project: "Al-Sadd Stadium", alt: "", position: "85% 50%" },
+          { src: "/gallery/the-pearl-porto-arabia/pf-01.webp", project: "The Pearl, Porto Arabia", alt: "" },
+          { src: "/images/hero-3.webp", project: "Qatar Racing & Equestrian Club", alt: "" },
         ]}
       />
       <div
@@ -115,8 +119,8 @@ export function Team() {
             <Reveal as="p" className="t-label text-sage-600">
               The team
             </Reveal>
-            <Reveal as="h2" id="team" delay={80} className="t-h2 mt-5 max-w-[11.5em] text-forest-900">
-              Engineers, growers and managers who run every project.
+            <Reveal as="h2" id="team" delay={80} className="t-h2 mt-5 max-w-[12em] text-forest-900">
+              The people behind every project.
             </Reveal>
           </div>
           <Reveal delay={160} className="max-w-[30rem]">

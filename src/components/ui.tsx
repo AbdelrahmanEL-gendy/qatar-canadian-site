@@ -47,23 +47,22 @@ export { Reveal } from "./reveal";
  * the "Green Environment" line set in type so they stay legible at header size.
  * The full stacked original is public/brand/qcc-logo.png.
  */
-export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function Logo({ tone = "dark", className = "", priority = false }: { tone?: "dark" | "light"; className?: string; priority?: boolean }) {
   const dark = tone === "dark";
-  // Both lines are trimmed to cap height, so the lockup centres on the mark optically,
-  // and the second line is tracked out to the width of the first.
+  // Sized in em so the lockup scales as one piece. The two lines span exactly the ring's
+  // height (the leaf tip rises above it): cap top of the name on the ring's top edge,
+  // baseline of the tagline on its bottom edge. The tagline is tracked to the name's width.
   return (
-    <span className="inline-flex items-center gap-2.5 sm:gap-3">
-      <span className={dark ? "contents" : "grid place-items-center rounded-xs bg-white px-1.5 py-1"}>
-        <Image src="/brand/qcc-mark.png" alt="" width={836} height={492} className="h-8 w-auto sm:h-10" priority={dark} />
-      </span>
-      <span className="flex flex-col gap-[0.4375rem] whitespace-nowrap">
+    <span className={`inline-flex items-start text-base sm:text-[1.25rem] ${className}`}>
+      <Image src="/brand/qcc-mark.png" alt="" width={836} height={492} className="h-[1.7em] w-auto shrink-0" priority={priority} />
+      <span className="mt-[0.159em] ml-[0.6em] flex h-[1.527em] flex-col justify-between whitespace-nowrap">
         <span
-          className={`text-[0.9375rem] leading-none font-extrabold sm:text-[1.0625rem] tracking-[0.01em] uppercase [text-box:trim-both_cap_alphabetic] ${dark ? "text-brand-maroon" : "text-white"}`}
+          className={`text-[1em] leading-none font-extrabold tracking-[0.01em] uppercase [text-box:trim-both_cap_alphabetic] ${dark ? "text-brand-maroon" : "text-white"}`}
         >
           Qatar Canadian Co.
         </span>
         <span
-          className={`-mr-[0.4em] text-[0.607rem] leading-none sm:text-[0.6875rem] font-bold tracking-[0.4em] uppercase [text-box:trim-both_cap_alphabetic] ${dark ? "text-brand-green" : "text-lime"}`}
+          className={`-mr-[0.4em] text-[0.647em] leading-none font-bold tracking-[0.4em] uppercase [text-box:trim-both_cap_alphabetic] ${dark ? "text-brand-green" : "text-lime"}`}
         >
           Green Environment
         </span>

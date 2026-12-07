@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Cta } from "@/components/home";
 import { clientLogos } from "@/content/clients";
+import { team } from "@/content/site";
 import { Marquee, Statement } from "@/components/page";
 import { Button, Reveal, SpecRow } from "@/components/ui";
 
@@ -10,14 +11,6 @@ export const metadata: Metadata = {
   description:
     "Qatar Canadian Co. has delivered landscape engineering in Qatar since 2003, with its own farms and nurseries at Al-Khor, Umm Birka and Abu Samra.",
 };
-
-const board = [
-  { name: "Dr. Hosny A. Mohammed", role: "Chairman" },
-  { name: "Eng. Hazem Elgendy", role: "Chief Executive Officer" },
-  { name: "Mr. Abdullah Ghanem Al-Muhannadi", role: "Board member" },
-  { name: "Dr. Ahmed Farid", role: "Board member" },
-  { name: "Mr. Mahmoud Elgendy", role: "Board member" },
-];
 
 const facilities = [
   { name: "Al-Khor", kind: "Farm and nursery", area: "150,000 m²", use: "Carpet grass 140,000 m², nursery 10,000 m²" },
@@ -117,11 +110,15 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <Reveal delay={150}>
-            <ul>
-              {board.map((m) => (
-                <li key={m.name} className="rule-dark flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b py-5">
-                  <span className="text-xl font-semibold">{m.name}</span>
-                  <span className="t-label text-sage-300">{m.role}</span>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-10">
+              {team.map((m) => (
+                <li key={m.name}>
+                  <Image src={m.photo} alt={`${m.title} ${m.name}`} width={400} height={400} sizes="160px" className="aspect-square w-full max-w-[10rem] rounded-full bg-forest-800 object-cover" />
+                  <p className="mt-5 text-lg leading-snug font-semibold">
+                    <span className="font-normal text-sage-300">{m.title} </span>
+                    {m.name}
+                  </p>
+                  <p className="t-label mt-2 text-sage-300">{m.role}</p>
                 </li>
               ))}
             </ul>
