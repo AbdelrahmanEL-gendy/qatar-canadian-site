@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Cta } from "@/components/home";
+import { clientLogos } from "@/content/clients";
 import { Marquee, Statement } from "@/components/page";
 import { Button, Reveal, SpecRow } from "@/components/ui";
 
@@ -24,28 +25,8 @@ const facilities = [
   { name: "Abu Samra", kind: "Nursery", area: "20,000 m²", use: "Selected indoor and outdoor plant species" },
 ];
 
-const clients = [
-  "Ashghal",
-  "Kahramaa",
-  "Private Engineering Office",
-  "Siraj (QP and QEWC)",
-  "Qatar Olympic Committee",
-  "Supreme Education Council",
-  "Aspire Zone",
-  "Ministry of Health",
-  "Al Wakrah Municipality",
-  "Al-Khor Municipality",
-  "UDC, The Pearl",
-  "Estithmar Ventures",
-  "Al Jazeera Channel",
-  "Four Seasons",
-  "Sheraton",
-  "UrbaCon (UCC)",
-  "Al Jaber Holding",
-  "PowerChina",
-  "Sinohydro",
-  "Larsen & Toubro",
-];
+// Clients named in the portfolio's project record that have no logo on its client wall.
+const moreClients = ["Siraj (QP and QEWC)", "Al Wakrah Municipality", "Al-Khor Municipality", "Estithmar Ventures", "PowerChina", "private engineering offices"];
 
 export default function AboutPage() {
   return (
@@ -153,12 +134,26 @@ export default function AboutPage() {
           <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
             Clients and partners
           </Reveal>
-          <Reveal as="div" delay={120} className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-sage-200 sm:grid-cols-3 lg:grid-cols-5">
-            {clients.map((c) => (
-              <p key={c} className="grid min-h-24 place-items-center bg-white px-4 py-6 text-center font-semibold text-forest-900">
-                {c}
-              </p>
-            ))}
+          <Reveal as="div" delay={120}>
+            <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-sage-200 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+              {clientLogos.map((c) => (
+                <li key={c.slug} className="grid min-h-32 place-items-center bg-white px-5 py-7">
+                  <Image
+                    src={`/clients/${c.slug}.png`}
+                    alt={c.name}
+                    title={c.name}
+                    width={c.w * 3}
+                    height={c.h * 3}
+                    sizes="200px"
+                    style={{ ["--w" as string]: `${c.w}px` }}
+                    className="h-auto w-[calc(var(--w)*1.15)] max-w-full"
+                  />
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-8 max-w-[52rem] text-center text-sm leading-relaxed text-sage-700">
+              Also {moreClients.slice(0, -1).join(", ")} and {moreClients.at(-1)}.
+            </p>
           </Reveal>
         </div>
       </section>

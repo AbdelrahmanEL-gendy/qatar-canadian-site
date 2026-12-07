@@ -127,12 +127,12 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
   return (
     <header className="intro-down absolute inset-x-0 top-5 z-50" style={{ ["--intro-delay" as string]: "100ms" }}>
       <div className="mx-auto w-[min(86.5rem,calc(100%-2.5rem))]">
-        <div className="relative flex h-[4.25rem] items-center justify-between rounded-sm bg-white py-3 pr-3 pl-5 shadow-[0_1px_2px_rgb(11_33_23/0.06),0_8px_24px_-12px_rgb(11_33_23/0.18)] md:pl-7">
-          <Link href="/" aria-label="Qatar Canadian Co., home">
+        <div className="grid h-[4.25rem] grid-cols-[1fr_auto] items-center gap-6 rounded-sm bg-white py-3 pr-3 pl-5 shadow-[0_1px_2px_rgb(11_33_23/0.06),0_8px_24px_-12px_rgb(11_33_23/0.18)] md:pl-6 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
+          <Link href="/" aria-label="Qatar Canadian Co., home" className="justify-self-start">
             <Logo />
           </Link>
-          <nav aria-label="Main" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
-            <ul className="flex items-center gap-7 xl:gap-8">
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="flex items-center gap-6 xl:gap-9">
               {nav.map((item) =>
                 item.menu ? (
                   <NavMenu key={item.href} item={item as NavItem & { menu: NonNullable<NavItem["menu"]> }} pathname={pathname} />
@@ -146,7 +146,7 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
               )}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <Link href={cta.href} className="btn btn-lime btn-sm hidden sm:inline-flex">
               <RollLabel>{cta.label}</RollLabel>
             </Link>
@@ -212,21 +212,38 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
 
 /* ---------- Hero background with pause control ---------- */
 
-export function HeroMedia({ src, alt }: { src: string; alt: string }) {
+/**
+ * Hero background: drone stills cross-fading with a steady push-in, so the hero
+ * reads as aerial footage. One CSS cycle (SLIDE_S per still) drives every layer;
+ * each layer is offset by its delay. Reduced motion shows the first still only.
+ */
+const SLIDE_S = 6;
+export function HeroMedia({ slides }: { slides: { src: string; alt: string }[] }) {
   const [paused, setPaused] = useState(false);
+  const n = slides.length;
+  const cycle = n * SLIDE_S;
   return (
     <>
-      <div className="absolute inset-0 overflow-hidden">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          priority
-          sizes="100vw"
-          quality={85}
-          className="hero-drift object-cover"
-          data-paused={paused}
-        />
+      <div className="absolute inset-0 overflow-hidden" data-paused={paused} style={{ ["--hero-cycle" as string]: `${cycle}s` }}>
+        {slides.map((s, i) => {
+          // Phase of this layer at t=0; the +1.2s keeps the last layer's fade-out before load.
+          const phase = (((n - i) % n) * SLIDE_S + 1.2) % cycle;
+          const delay = { animationDelay: `-${phase}s` };
+          return (
+            <div key={s.src} className={`hero-slide absolute inset-0 ${i === 0 ? "" : "hero-slide-later"}`} style={n > 1 ? delay : undefined}>
+              <Image
+                src={s.src}
+                alt={i === 0 ? s.alt : ""}
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                quality={85}
+                className="hero-pan object-cover"
+                style={n > 1 ? delay : undefined}
+              />
+            </div>
+          );
+        })}
       </div>
       <button
         type="button"

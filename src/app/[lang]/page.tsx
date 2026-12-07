@@ -1,4 +1,4 @@
-import { About, ClientStrip, Cta, Faq, Farms, Hero, Programmes, Projects, ServicesSlider, Stats, Why } from "@/components/home";
+import { ClientStrip, Cta, Faq, Farms, Hero, Programmes, Projects, ServicesSlider, Stats, Team, Why } from "@/components/home";
 
 export default function HomePage() {
   return (
@@ -6,7 +6,7 @@ export default function HomePage() {
       <Hero />
       <Stats />
       <ClientStrip />
-      <About />
+      <Team />
       <ServicesSlider />
       <Why />
       <Projects />

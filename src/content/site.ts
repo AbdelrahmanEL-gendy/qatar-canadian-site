@@ -14,6 +14,17 @@ export const company = {
   phoneHref: "tel:+97455699002",
 };
 
+/** Board of directors, from the portfolio's "The Team" page (PDF p.4); roles from its org chart. */
+export const team = [
+  { name: "Abdullah Ghanem Al-Muhannadi", title: "Mr.", role: "Board of directors", photo: "/team/abdullah-al-muhannadi.webp" },
+  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy.webp" },
+  { name: "Ahmed Farid", title: "Dr.", role: "General manager", photo: "/team/ahmed-farid.webp" },
+  { name: "Mahmoud Elgendy", title: "Mr.", role: "Board of directors", photo: "/team/mahmoud-elgendy.webp" },
+];
+
+/** Departments under the general manager, from the same org chart. */
+export const departments = ["Engineering and operations", "Flowers branch", "Business development, sales and marketing", "Human resources", "Finance and accounts"];
+
 export type Service = {
   slug: string;
   title: string;
@@ -168,7 +179,7 @@ export const services: Service[] = [
       `${qrec}/08.webp`,
       `${qrec}/03.webp`,
       `${qrec}/10.webp`,
-      `${qrec}/13.webp`,
+      `${qrec}/01.webp`,
     ],
   },
   {
@@ -428,7 +439,7 @@ export const services: Service[] = [
       },
     ],
     projects: ["qatar-racing-equestrian-club", "luqutifya-box-park"],
-    photos: [`${qrec}/06.webp`, `${qrec}/11.webp`, `${qrec}/12.webp`],
+    photos: [`${qrec}/06.webp`, `${qrec}/05.webp`, `${qrec}/14.webp`],
   },
   {
     slug: "landscape-maintenance",

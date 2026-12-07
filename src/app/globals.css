@@ -265,24 +265,53 @@
   }
 
   /* Hero aerial drift (stands in for Greengrow's background video) */
-  .hero-drift {
-    animation: hero-drift 38s linear infinite alternate;
+  .hero-slide {
+    animation: hero-fade var(--hero-cycle) linear infinite;
   }
-  .hero-drift[data-paused="true"] {
+  .hero-pan {
+    animation: hero-pan var(--hero-cycle) linear infinite;
+  }
+  [data-paused="true"] .hero-slide,
+  [data-paused="true"] .hero-pan {
     animation-play-state: paused;
   }
-  @keyframes hero-drift {
-    from {
-      transform: scale(1.12) translateX(-3%);
+  /* Visible for the first third of the cycle, then a 1.2s cross-fade out. */
+  @keyframes hero-fade {
+    0%,
+    33.333% {
+      opacity: 1;
     }
-    to {
-      transform: scale(1.12) translateX(3%);
+    40%,
+    93.333% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  /* A drone-like push-in and drift while visible; resets while hidden. */
+  @keyframes hero-pan {
+    0% {
+      transform: scale(1.12) translate(1%, 0.4%);
+    }
+    40% {
+      transform: scale(1.24) translate(-2.6%, -1.2%);
+    }
+    41%,
+    93.333% {
+      transform: scale(1.1) translate(1.6%, 0.9%);
+    }
+    100% {
+      transform: scale(1.12) translate(1%, 0.4%);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero-drift {
+    .hero-slide,
+    .hero-pan {
       animation: none;
-      transform: none;
+    }
+    .hero-slide-later {
+      display: none;
     }
   }
 

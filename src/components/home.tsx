@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { clientLogos } from "@/content/clients";
 import { projectRecord } from "@/content/record";
-import { enquiryTypes, faqs, farms, featuredProjects, programmes, services, whyRows } from "@/content/site";
+import { departments, enquiryTypes, faqs, farms, featuredProjects, programmes, services, team, whyRows } from "@/content/site";
 import { DotCarousel, EnquiryForm, HeroMedia, Slider } from "./client";
 import { CountUp } from "./count-up";
 import { ProjectCard } from "./page";
@@ -12,7 +12,13 @@ import { Button, Icon, Reveal } from "./ui";
 export function Hero() {
   return (
     <section className="on-dark relative isolate h-[100svh] max-h-[56.25rem] min-h-[40rem] overflow-hidden bg-forest-950 text-white">
-      <HeroMedia src="/images/hero.webp" alt="Aerial panorama of the Qatar Racing & Equestrian Club after Qatar Canadian's landscape works" />
+      <HeroMedia
+        slides={[
+          { src: "/images/hero.webp", alt: "Aerial panorama of the Qatar Racing & Equestrian Club after Qatar Canadian's landscape works" },
+          { src: "/images/hero-2.webp", alt: "The QREC racecourse and turf infield with the Aspire Tower behind" },
+          { src: "/images/hero-3.webp", alt: "Wide aerial of the QREC racecourse beside the highway" },
+        ]}
+      />
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_20_13/0.38)_0%,rgb(4_20_13/0.2)_38%,rgb(4_20_13/0.86)_100%),linear-gradient(90deg,rgb(4_20_13/0.5)_0%,rgb(4_20_13/0)_70%)]"
@@ -100,40 +106,57 @@ export function ClientStrip() {
 }
 
 /* 2. About */
-export function About() {
+export function Team() {
   return (
-    <section className="py-24 md:py-[7.5rem]">
+    <section className="py-24 md:py-[7.5rem]" aria-labelledby="team">
       <div className="container-site">
-        <Reveal as="h2" className="t-h2 max-w-[11.5em] text-forest-900">
-          Two decades of landscape engineering, grown on our own farms.
-        </Reveal>
-        <div className="mt-14 grid gap-12 md:mt-16 lg:grid-cols-[32.375rem_1fr] lg:gap-20">
-          <Reveal delay={150} className="relative aspect-[518/646] overflow-hidden rounded-sm">
-            <Image
-              src="/images/about.webp"
-              alt="Qatar Canadian crews and client representatives planting at the Al Kharsaah site"
-              fill
-              sizes="(min-width: 1024px) 518px, 100vw"
-              className="object-cover"
-            />
-          </Reveal>
-          <div className="flex flex-col justify-between gap-16">
-            <Reveal delay={250}>
-              <p className="t-h5 max-w-[21em] font-medium text-forest-900">
-                Qatar Canadian Co. designs, builds and maintains landscapes for ministries, developers and main contractors. Since 2003 we have delivered more than 60 projects, supplied from 250,000 m² of our own farms and nurseries.
-              </p>
-              <Button href="/about" variant="dark" className="mt-10">
-                About the company
-              </Button>
+        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-20">
+          <div>
+            <Reveal as="p" className="t-label text-sage-600">
+              The team
+            </Reveal>
+            <Reveal as="h2" id="team" delay={80} className="t-h2 mt-5 max-w-[11.5em] text-forest-900">
+              Engineers, growers and managers who run every project.
             </Reveal>
           </div>
+          <Reveal delay={160} className="max-w-[30rem]">
+            <p className="text-[1.0625rem] leading-relaxed text-sage-700">
+              A structured core team, from site support and technical staff to top management, with more than 20 years in landscape engineering and maintenance in Qatar.
+            </p>
+            <Button href="/about" variant="dark" className="mt-8">
+              About the company
+            </Button>
+          </Reveal>
         </div>
+
+        <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-20 lg:grid-cols-4 lg:gap-8">
+          {team.map((m, i) => (
+            <Reveal as="li" key={m.name} delay={i * 90} className="flex flex-col items-center text-center">
+              <div className="relative aspect-square w-full max-w-[13.5rem] rounded-full bg-sage-200 p-[3px] ring-1 ring-forest-900/10">
+                <Image src={m.photo} alt={`${m.title} ${m.name}`} width={328} height={328} sizes="216px" className="h-full w-full rounded-full object-cover" />
+              </div>
+              <p className="mt-6 text-[1.0625rem] leading-snug font-semibold text-forest-900">
+                <span className="font-normal text-sage-600">{m.title} </span>
+                {m.name}
+              </p>
+              <p className="mt-1.5 text-sm text-sage-700">{m.role}</p>
+            </Reveal>
+          ))}
+        </ul>
+
+        <Reveal delay={120} className="rule mt-16 border-t pt-6 md:mt-20">
+          <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-sage-700">
+            <span className="t-label text-sage-600">Departments</span>
+            {departments.map((d) => (
+              <span key={d}>{d}</span>
+            ))}
+          </p>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-/* 3. Services slider */
 export function ServicesSlider() {
   return (
     <section className="pt-8 pb-28 md:pt-[7.5rem] md:pb-[12.5rem]">
@@ -194,7 +217,7 @@ export function Why() {
           </div>
           <div className="relative min-h-[28rem] sm:min-h-[37rem] lg:min-h-[46.25rem]">
             <Reveal delay={100} className="absolute top-0 right-0 h-[78%] w-[72%] overflow-hidden rounded-sm lg:w-[78%]">
-              <Image src="/images/why-tall.webp" alt="Aerial of fresh turf and the new club circuit at QREC" fill sizes="(min-width: 1024px) 515px, 72vw" className="object-cover" />
+              <Image src="/images/why-course.webp" alt="Aerial of the QREC racecourse, turf and planted grounds" fill sizes="(min-width: 1024px) 515px, 72vw" className="object-cover" />
             </Reveal>
             <Reveal delay={250} className="absolute bottom-0 left-0 h-[50%] w-[44%] overflow-hidden rounded-sm ring-8 ring-forest-950 lg:left-[11%]">
               <Image src="/images/why-small.webp" alt="Planting a tree at the Al Kharsaah site" fill sizes="(min-width: 1024px) 290px, 44vw" className="object-cover" />

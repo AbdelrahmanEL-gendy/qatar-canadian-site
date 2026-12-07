@@ -355,22 +355,6 @@ export const gallery: GalleryPhoto[] = [
     "project": "lusail-palaces"
   },
   {
-    "src": "/gallery/qatar-racing-equestrian-club/01.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial view of the finished oval turf racecourse with sand track and landscaped infield beside a highway",
-    "kind": "aerial",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/02.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial view of the racecourse oval with turf infield, sand tracks and surrounding city district",
-    "kind": "aerial",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
     "src": "/gallery/qatar-racing-equestrian-club/03.webp",
     "w": 2400,
     "h": 1800,
@@ -387,6 +371,62 @@ export const gallery: GalleryPhoto[] = [
     "project": "qatar-racing-equestrian-club"
   },
   {
+    "src": "/gallery/qatar-racing-equestrian-club/01.webp",
+    "w": 2400,
+    "h": 1800,
+    "alt": "Aerial view of the finished oval turf racecourse with sand track and landscaped infield beside a highway",
+    "kind": "aerial",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
+    "src": "/gallery/qatar-racing-equestrian-club/02.webp",
+    "w": 2400,
+    "h": 1800,
+    "alt": "Aerial view of the racecourse oval with turf infield, sand tracks and surrounding city district",
+    "kind": "aerial",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
+    "src": "/gallery/qatar-racing-equestrian-club/10.webp",
+    "w": 2400,
+    "h": 993,
+    "alt": "Panoramic aerial of the racecourse oval and turf infield beside the highway",
+    "kind": "aerial",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
+    "src": "/gallery/qatar-racing-equestrian-club/07.webp",
+    "w": 2400,
+    "h": 1800,
+    "alt": "Low aerial across the finished turf course and sand track toward the Aspire Tower",
+    "kind": "aerial",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
+    "src": "/gallery/qatar-racing-equestrian-club/08.webp",
+    "w": 2400,
+    "h": 1800,
+    "alt": "Turf course, white running rails and floodlights with the QREC grandstand behind",
+    "kind": "aerial",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
+    "src": "/gallery/qatar-racing-equestrian-club/09.webp",
+    "w": 2400,
+    "h": 1332,
+    "alt": "Floodlit inner track and turf course seen across the outer running rails",
+    "kind": "aerial",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
+    "src": "/gallery/qatar-racing-equestrian-club/14.webp",
+    "w": 2400,
+    "h": 1800,
+    "alt": "Ground-level view of finished turf lawns beside the sand track and white racing rail",
+    "kind": "site photo",
+    "project": "qatar-racing-equestrian-club"
+  },
+  {
     "src": "/gallery/qatar-racing-equestrian-club/05.webp",
     "w": 2400,
     "h": 1800,
@@ -400,70 +440,6 @@ export const gallery: GalleryPhoto[] = [
     "h": 1800,
     "alt": "Aerial of a palm-lined entrance road, car park bays and landscaped turf areas at the club",
     "kind": "aerial",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/07.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of lush turf racing lanes beside a new landscaped track under construction",
-    "kind": "aerial",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/08.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of a new paved track and planted islands under construction beside the arena grandstand",
-    "kind": "work in progress",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/09.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of curving sand tracks and green turf infield loops across the racecourse",
-    "kind": "aerial",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/10.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of a circular gravel and planting feature crossed by a sand track inside the turf infield",
-    "kind": "aerial",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/11.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of a winding new track with planted turf island and excavators working nearby",
-    "kind": "work in progress",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/12.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of crews and excavators building a curved paved track with a planted turf island",
-    "kind": "work in progress",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/13.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Aerial of excavator and trucks building a new track beside mature trees and the arena",
-    "kind": "work in progress",
-    "project": "qatar-racing-equestrian-club"
-  },
-  {
-    "src": "/gallery/qatar-racing-equestrian-club/14.webp",
-    "w": 2400,
-    "h": 1800,
-    "alt": "Ground-level view of finished turf lawns beside the sand track and white racing rail",
-    "kind": "site photo",
     "project": "qatar-racing-equestrian-club"
   },
   {

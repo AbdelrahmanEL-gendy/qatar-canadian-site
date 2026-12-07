@@ -49,16 +49,22 @@ export { Reveal } from "./reveal";
  */
 export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const dark = tone === "dark";
+  // Both lines are trimmed to cap height, so the lockup centres on the mark optically,
+  // and the second line is tracked out to the width of the first.
   return (
-    <span className="inline-flex items-center gap-3">
-      <span className={dark ? "contents" : "grid place-items-center rounded-xs bg-white p-1.5"}>
-        <Image src="/brand/qcc-mark.png" alt="" width={366} height={297} className="h-9 w-auto" priority={dark} />
+    <span className="inline-flex items-center gap-2.5 sm:gap-3">
+      <span className={dark ? "contents" : "grid place-items-center rounded-xs bg-white px-1.5 py-1"}>
+        <Image src="/brand/qcc-mark.png" alt="" width={836} height={492} className="h-8 w-auto sm:h-10" priority={dark} />
       </span>
-      <span className="flex flex-col leading-none">
-        <span className={`text-[1.0625rem] font-extrabold tracking-[0.01em] uppercase ${dark ? "text-brand-maroon" : "text-white"}`}>
+      <span className="flex flex-col gap-[0.4375rem] whitespace-nowrap">
+        <span
+          className={`text-[0.9375rem] leading-none font-extrabold sm:text-[1.0625rem] tracking-[0.01em] uppercase [text-box:trim-both_cap_alphabetic] ${dark ? "text-brand-maroon" : "text-white"}`}
+        >
           Qatar Canadian Co.
         </span>
-        <span className={`mt-1.5 text-[0.5625rem] font-semibold tracking-[0.16em] uppercase ${dark ? "text-brand-green" : "text-lime"}`}>
+        <span
+          className={`-mr-[0.4em] text-[0.607rem] leading-none sm:text-[0.6875rem] font-bold tracking-[0.4em] uppercase [text-box:trim-both_cap_alphabetic] ${dark ? "text-brand-green" : "text-lime"}`}
+        >
           Green Environment
         </span>
       </span>

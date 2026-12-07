@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { PhotoGallery } from "@/components/gallery";
 import { Cta } from "@/components/home";
+import type { GalleryPhoto } from "@/content/gallery";
 import { PageIntro, Statement } from "@/components/page";
 import { Reveal, SpecRow } from "@/components/ui";
 
@@ -9,6 +11,15 @@ export const metadata: Metadata = {
   description:
     "Seashore Paspalum carpet grass, trees, palms, shrubs and indoor plants grown on Qatar Canadian's own farms at Al-Khor, Umm Birka and Abu Samra.",
 };
+
+// Nursery photos supplied by the company (Dec 2026) for the tree export line.
+const exportTrees: GalleryPhoto[] = [
+  { src: "/gallery/tree-export/03.webp", w: 1080, h: 1920, alt: "Trees with wrapped trunks and sealed root balls, ready for transport", kind: "site photo", project: "tree-export" },
+  { src: "/gallery/tree-export/01.webp", w: 720, h: 1600, alt: "A row of mature bagged trees staked along a nursery lane", kind: "site photo", project: "tree-export" },
+  { src: "/gallery/tree-export/02.webp", w: 720, h: 1600, alt: "A nursery worker beside a multi-stem tree in a grow bag, for scale", kind: "site photo", project: "tree-export" },
+  { src: "/gallery/tree-export/05.webp", w: 1395, h: 2000, alt: "Canopy of a mature ficus tree grown in the nursery", kind: "site photo", project: "tree-export" },
+  { src: "/gallery/tree-export/04.webp", w: 720, h: 1600, alt: "A specimen tree in a grow bag with a nursery worker for scale", kind: "site photo", project: "tree-export" },
+];
 
 const products = [
   { t: "Carpet grass", d: "Certified Seashore Paspalum carpet grass and sprigs. We are a market leader in Qatar for Paspalum production." },
@@ -75,6 +86,22 @@ export default function SupplyPage() {
           </ol>
         </div>
       </section>
+      <section className="py-20 md:py-28" aria-labelledby="export">
+        <div className="container-site">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-20">
+            <Reveal as="h2" id="export" className="t-h2 max-w-[10em] text-forest-900">
+              Trees for export
+            </Reveal>
+            <Reveal delay={120} className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-sage-700">
+              Specimen trees are grown on in bags at the nursery, then their trunks are wrapped and root balls sealed for the journey.
+            </Reveal>
+          </div>
+          <Reveal delay={160} className="mt-12">
+            <PhotoGallery photos={exportTrees} groups={[{ slug: "tree-export", name: "Tree export" }]} showFilters={false} showProjectLinks={false} />
+          </Reveal>
+        </div>
+      </section>
+
       <Cta />
     </>
   );
