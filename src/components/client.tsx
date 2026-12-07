@@ -220,7 +220,7 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
  */
 const SLIDE_S = 4.5;
 const FADE_S = 1;
-export type HeroSlide = { src: string; alt: string; project: string; /** object-position for the crop */ position?: string };
+export type HeroSlide = { src: string; alt: string; project: string; /** Focal point of the project (object-position and zoom origin), so every screen crop keeps it in frame. */ position?: string; /** Focal point on phones, where the crop is a narrow vertical slice. */ mobilePosition?: string };
 export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
   const [paused, setPaused] = useState(false);
   const n = slides.length;
@@ -231,7 +231,7 @@ export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
   const back = pct(cycle - FADE_S);
   const keyframes = `
 @keyframes hero-fade-${n}{0%,${show}{opacity:1}${gone},${back}{opacity:0}100%{opacity:1}}
-@keyframes hero-pan-${n}{0%{transform:scale(1.1) translate(1.2%,0.5%)}${gone}{transform:scale(1.22) translate(-2.4%,-1.1%)}${pct(SLIDE_S + FADE_S + 0.05)},${back}{transform:scale(1.08) translate(1.6%,0.8%)}100%{transform:scale(1.1) translate(1.2%,0.5%)}}
+@keyframes hero-pan-${n}{0%{transform:scale(1.04)}${gone}{transform:scale(1.13)}${pct(SLIDE_S + FADE_S + 0.05)},${back}{transform:scale(1.03)}100%{transform:scale(1.04)}}
 @keyframes hero-cap-${n}{0%{opacity:0;transform:translateY(6px)}${pct(0.5)},${pct(SLIDE_S - FADE_S - 0.4)}{opacity:1;transform:none}${pct(SLIDE_S - FADE_S)},100%{opacity:0;transform:translateY(-4px)}}`;
   const layer = (i: number) => {
     // Phase at t=0; +FADE_S keeps the last slide's fade-out before load.
@@ -255,8 +255,12 @@ export function HeroMedia({ slides }: { slides: HeroSlide[] }) {
               priority={i === 0}
               sizes="100vw"
               quality={85}
-              className="hero-pan object-cover"
-              style={{ objectPosition: s.position, ...(n > 1 && { ...layer(i), animationName: `hero-pan-${n}` }) }}
+              className="hero-pan object-cover object-(--focus-m) origin-(--focus-m) md:object-(--focus) md:origin-(--focus)"
+              style={{
+                ["--focus" as string]: s.position ?? "50% 50%",
+                ["--focus-m" as string]: s.mobilePosition ?? s.position ?? "50% 50%",
+                ...(n > 1 && { ...layer(i), animationName: `hero-pan-${n}` }),
+              }}
             />
           </div>
         ))}
