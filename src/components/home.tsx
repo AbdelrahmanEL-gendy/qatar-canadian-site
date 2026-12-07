@@ -14,11 +14,11 @@ export function Hero() {
     <section className="on-dark relative isolate h-[100svh] max-h-[56.25rem] min-h-[40rem] overflow-hidden bg-forest-950 text-white">
       <HeroMedia
         slides={[
-          { src: "/images/reel/qrec-oval.webp", project: "Qatar Racing & Equestrian Club", position: "50% 46%", mobilePosition: "12% 50%", alt: "Aerial of the Qatar Racing & Equestrian Club racecourse, its turf track and planted infield" },
+          { src: "/images/reel/qrec-oval-green.webp", project: "Qatar Racing & Equestrian Club", position: "50% 46%", mobilePosition: "12% 50%", alt: "Aerial of the Qatar Racing & Equestrian Club racecourse, its turf track and planted infield" },
           { src: "/images/reel/al-maha-day.webp", project: "Al Maha Island, Lusail", position: "42% 62%", alt: "" },
           { src: "/images/reel/al-sadd-pitch.webp", project: "Al-Sadd Stadium", position: "62% 50%", mobilePosition: "30% 50%", alt: "" },
-          { src: "/images/reel/qrec-turf.webp", project: "Qatar Racing & Equestrian Club", position: "45% 45%", mobilePosition: "78% 50%", alt: "" },
-          { src: "/images/reel/al-khor-park.webp", project: "Al-Khor Heritage Park", position: "45% 50%", alt: "" },
+          { src: "/images/reel/qrec-turf-green.webp", project: "Qatar Racing & Equestrian Club", position: "45% 45%", mobilePosition: "78% 50%", alt: "" },
+          { src: "/images/reel/al-khor-park-green.webp", project: "Al-Khor Heritage Park", position: "45% 50%", alt: "" },
           { src: "/images/reel/al-maha-night.webp", project: "Al Maha Island, Lusail", position: "58% 62%", mobilePosition: "46% 70%", alt: "" },
         ]}
       />
