@@ -32,7 +32,7 @@ export default async function SupplyPage({ params }: PageProps<"/[lang]/supply">
       <PageIntro title={s.title} lead={s.lead} />
       <section className="container-site grid gap-4 md:grid-cols-[3fr_2fr]">
         <Reveal className="relative aspect-[4/3] overflow-hidden rounded-sm bg-sage-200 md:aspect-auto md:min-h-[34rem]">
-          <Image src="/images/farm-grass.webp" alt={s.imgGrass} fill priority sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
+          <Image src="/images/farm-turf-rolls.webp" alt={s.imgGrass} fill priority sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
         </Reveal>
         <Reveal delay={120} className="relative aspect-[4/3] overflow-hidden rounded-sm bg-sage-200 md:aspect-auto">
           <Image src="/images/farm-alkhor.webp" alt={s.imgField} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />

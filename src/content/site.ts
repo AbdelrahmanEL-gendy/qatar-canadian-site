@@ -919,16 +919,16 @@ export const farms = [
     meta: ["Al-Khor", "150,000 m²"],
     title:
       "Our farm and nursery at Al-Khor grows carpet grass and ornamental plants",
-    image: "/images/farm-alkhor.webp",
-    alt: "Striped Paspalum field with tree windbreak at the Al-Khor farm",
+    image: "/images/farm-palms.webp",
+    alt: "Rows of date palms in full sun",
     href: "/supply",
   },
   {
     meta: ["Paspalum", "1,000,000 m² a year"],
     title:
       "Seashore Paspalum carpet grass, grown and harvested in Qatar since 2003",
-    image: "/images/farm-grass.webp",
-    alt: "A rolled slab of Paspalum carpet grass",
+    image: "/images/farm-turf-rolls.webp",
+    alt: "Freshly cut rolls of carpet grass, stacked for delivery",
     href: "/supply",
   },
   {

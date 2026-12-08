@@ -291,7 +291,7 @@ const en = {
   supply: {
     title: "Grown on our own farms",
     lead: "Since 2003 our farms and nurseries have supplied our own projects and other contractors across Qatar.",
-    imgGrass: "A rolled slab of Paspalum carpet grass",
+    imgGrass: "Freshly cut rolls of carpet grass, stacked for delivery",
     imgField: "Striped Paspalum field at the Al-Khor farm",
     capacity: "Capacity",
     capacityText: "250,000 m² of farms and nurseries, growing up to 1,000,000 m² of Seashore Paspalum carpet grass a year.",
@@ -616,7 +616,7 @@ const ar: Dict = {
   supply: {
     title: "من إنتاج مزارعنا",
     lead: "منذ عام 2003 تورّد مزارعنا ومشاتلنا لمشاريعنا ولمقاولين آخرين في أنحاء قطر.",
-    imgGrass: "شريحة ملفوفة من نجيل الباسبالم",
+    imgGrass: "لفائف نجيل مقصوصة حديثًا ومكدسة للتوريد",
     imgField: "حقل باسبالم مخطط في مزرعة الخور",
     capacity: "الطاقة الإنتاجية",
     capacityText: "250,000 م² من المزارع والمشاتل تنتج ما يصل إلى 1,000,000 م² من نجيل الباسبالم البحري سنويًا.",
