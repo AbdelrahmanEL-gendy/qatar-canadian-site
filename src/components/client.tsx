@@ -7,13 +7,13 @@ import { Icon, Logo, RollLabel } from "./ui";
 import { submitEnquiry } from "@/app/actions";
 import type { EnquiryState } from "@/lib/enquiry";
 import type { NavItem } from "@/content/site";
-import { localeHref, switchLocalePath } from "@/lib/i18n";
+import { localeHref, publicPath, switchLocalePath } from "@/lib/i18n";
 import Link, { useLang, useT } from "./link";
 
 /* ---------- Header ---------- */
 
 const navLinkClass =
-  "relative py-2 text-[0.875rem] font-medium text-forest-900 transition-colors hover:text-forest-700 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-forest-900";
+  "nav-link relative py-2 text-[0.875rem] font-medium text-forest-900 transition-colors hover:text-forest-700 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-forest-900";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -114,7 +114,7 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
   const t = useT();
   const [open, setOpen] = useState(false);
   const [sub, setSub] = useState<string | null>(null);
-  const pathname = usePathname();
+  const pathname = publicPath(usePathname());
   const other = lang === "ar" ? "en" : "ar";
   // A plain anchor, not a client navigation: the other language has its own root layout (lang, dir, fonts).
   const switchHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${switchLocalePath(pathname, other)}`;
@@ -147,7 +147,7 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
       <div className="mx-auto w-[min(86.5rem,calc(100%-2.5rem))]">
         <div className="grid h-[4.25rem] grid-cols-[1fr_auto] items-center gap-6 rounded-sm bg-white py-3 ps-5 pe-3 shadow-[0_1px_2px_rgb(11_33_23/0.06),0_8px_24px_-12px_rgb(11_33_23/0.18)] md:ps-6 lg:grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)]">
           <Link href="/" aria-label={t.common.homeAria} className="justify-self-start">
-            <Logo priority />
+            <Logo priority lang={lang} />
           </Link>
           <nav aria-label={t.common.mainNav} className="hidden lg:block">
             <ul className="flex items-center gap-4 xl:gap-6">
@@ -481,7 +481,7 @@ export function EnquiryForm({ enquiryTypes }: { enquiryTypes: { value: string; l
     <form action={formAction} noValidate className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
       <input type="hidden" name="lang" value={lang} />
       {/* Honeypot: hidden from people and assistive tech; bots that fill every field are dropped. */}
-      <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0 [clip-path:inset(50%)]">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>

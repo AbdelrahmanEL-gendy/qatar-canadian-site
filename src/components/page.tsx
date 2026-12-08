@@ -72,9 +72,9 @@ export function WideImage({ src, alt, priority = false }: { src: string; alt: st
 export function ProjectCard({ p, lang, priority = false }: { p: Project; lang: string; priority?: boolean }) {
   const t = ui(lang).common;
   return (
-    <article className="grid gap-6 rounded-sm bg-white p-3 md:grid-cols-[minmax(0,33.125rem)_1fr] md:gap-8">
+    <article className="grid gap-6 rounded-sm bg-white p-3 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,33.125rem)_1fr]">
       <div className="relative aspect-square overflow-hidden rounded-xs bg-sage-200">
-        <Image src={p.image} alt={p.alt} fill priority={priority} sizes="(min-width: 768px) 530px, 100vw" className="object-cover" />
+        <Image src={p.image} alt={p.alt} fill priority={priority} sizes="(min-width: 1024px) 530px, (min-width: 768px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="flex flex-col px-2 pt-2 pb-4 md:px-0 md:pt-5 md:pe-8">
         <h3 className="t-h5 text-forest-900">{p.name}</h3>

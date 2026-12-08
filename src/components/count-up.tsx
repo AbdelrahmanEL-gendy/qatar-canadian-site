@@ -37,7 +37,21 @@ export function CountUp({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const fmt = formatters[format];
+    // Compact numbers count inside their final unit ("0.4M" → "1M", "0.4 مليون" → "1 مليون"),
+    // so the unit word never switches mid-count (no "638K" or "893.1 ألف" frames).
+    const fmt =
+      format === "compact"
+        ? (() => {
+            const parts = formatters.compact.formatToParts(value);
+            const unit = 10 ** (3 * Math.floor(Math.log10(Math.max(value, 1)) / 3));
+            const num = new Intl.NumberFormat(lang === "ar" ? "ar-QA-u-nu-latn" : "en-US", { maximumFractionDigits: 1, minimumFractionDigits: 0 });
+            const numeric = new Set(["integer", "group", "decimal", "fraction"]);
+            const at = parts.findIndex((p) => numeric.has(p.type));
+            const before = parts.slice(0, at).map((p) => p.value).join("");
+            const after = parts.filter((p, i) => i > at && !numeric.has(p.type)).map((p) => p.value).join("");
+            return { format: (n: number) => (n >= value ? formatters.compact.format(value) : `${before}${num.format(n / unit)}${after}`) };
+          })()
+        : formatters.standard;
     el.textContent = fmt.format(0) + suffix;
     let raf = 0;
     const io = new IntersectionObserver(
@@ -61,7 +75,7 @@ export function CountUp({
       cancelAnimationFrame(raf);
       el.textContent = fmt.format(value) + suffix;
     };
-  }, [value, format, suffix, duration, formatters]);
+  }, [value, format, suffix, duration, formatters, lang]);
 
   return (
     <>

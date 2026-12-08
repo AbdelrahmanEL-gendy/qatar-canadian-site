@@ -24,7 +24,7 @@ export function Footer({ lang }: { lang: string }) {
         <div className="grid gap-16 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-8">
           <div>
             <Link href="/" aria-label={t.homeAria} className="inline-block rounded-sm bg-white px-6 py-5">
-              <Logo />
+              <Logo lang={lang} />
             </Link>
             <p className="t-label mt-10 text-sage-300">{t.talkToTeam}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 rounded-sm bg-forest-800 p-1.5 ps-5">

@@ -300,8 +300,8 @@ export function Programmes({ lang }: L) {
         <DotCarousel count={programmes.length} label={t.programmesLabel}>
           {programmes.map((p) => (
             <li key={p.project} className="w-[min(88vw,70.5rem)] shrink-0 snap-start">
-              <article className="grid h-full gap-3 rounded-sm bg-white p-3 text-forest-900 md:grid-cols-[minmax(0,26.25rem)_1fr]">
-                <div className="flex min-h-56 flex-col justify-between rounded-xs bg-forest-900 p-6 text-white md:min-h-[32.5rem]">
+              <article className="grid h-full gap-3 rounded-sm bg-white p-3 text-forest-900 md:grid-cols-[minmax(0,15rem)_1fr] lg:grid-cols-[minmax(0,26.25rem)_1fr]">
+                <div className="flex min-h-56 flex-col justify-between rounded-xs bg-forest-900 p-6 text-white md:min-h-[24rem] lg:min-h-[32.5rem]">
                   <p className="t-stat text-lime">{p.year}</p>
                   <div>
                     <p className="text-lg font-semibold">{p.project}</p>

@@ -238,11 +238,11 @@
 
   /* Page-load sequence for the hero and header */
   .intro {
-    animation: intro-up 0.9s var(--ease-out-expo) both;
+    animation: intro-up 0.9s var(--ease-out-expo) backwards;
     animation-delay: var(--intro-delay, 0ms);
   }
   .intro-down {
-    animation: intro-down 0.8s var(--ease-out-expo) both;
+    animation: intro-down 0.8s var(--ease-out-expo) backwards;
     animation-delay: var(--intro-delay, 0ms);
   }
   @keyframes intro-up {
@@ -375,4 +375,10 @@ body:lang(ar) {
 .leading-none:lang(ar):not([dir="ltr"] *),
 .leading-tight:lang(ar):not([dir="ltr"] *) {
   line-height: 1.35;
+}
+
+/* Arabic nav and header links: Plex Arabic's thin strokes need a size and weight step to stay crisp at 100% zoom. */
+.nav-link:lang(ar):not([dir="ltr"] *) {
+  font-size: 0.9375rem;
+  font-weight: 600;
 }

@@ -47,8 +47,37 @@ export { Reveal } from "./reveal";
  * the "Green Environment" line set in type so they stay legible at header size.
  * The full stacked original is public/brand/qcc-logo.png.
  */
-export function Logo({ tone = "dark", className = "", priority = false }: { tone?: "dark" | "light"; className?: string; priority?: boolean }) {
+export function Logo({
+  tone = "dark",
+  className = "",
+  priority = false,
+  lang = "en",
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+  priority?: boolean;
+  lang?: string;
+}) {
   const dark = tone === "dark";
+  if (lang === "ar") {
+    // Arabic lockup: the same ring-and-leaf mark at the start (right), the company name in
+    // brand maroon over the "Green Environment" line in brand green. Arabic is never tracked,
+    // so the two lines stack at their natural widths, aligned to the mark.
+    return (
+      <span
+        dir="rtl"
+        lang="ar"
+        style={{ fontFamily: "var(--font-arabic), var(--font-archivo), sans-serif" }}
+        className={`inline-flex items-center text-[0.875rem] min-[380px]:text-base sm:text-[1.25rem] ${className}`}
+      >
+        <Image src="/brand/qcc-mark.png" alt="" width={836} height={492} className="h-[2.05em] w-auto shrink-0" priority={priority} />
+        <span className="ms-[0.5em] flex flex-col whitespace-nowrap">
+          <span className={`text-[1.1em] leading-[1.2] font-bold ${dark ? "text-brand-maroon" : "text-white"}`}>الشركة القطرية الكندية</span>
+          <span className={`text-[0.74em] leading-[1.25] font-semibold ${dark ? "text-brand-green" : "text-lime"}`}>بيئة خضراء</span>
+        </span>
+      </span>
+    );
+  }
   // Sized in em so the lockup scales as one piece. The two lines span exactly the ring's
   // height (the leaf tip rises above it): cap top of the name on the ring's top edge,
   // baseline of the tagline on its bottom edge. The tagline is tracked to the name's width.
