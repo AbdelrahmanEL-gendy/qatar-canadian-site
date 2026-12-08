@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import { PhotoGallery } from "@/components/gallery";
 import { Cta } from "@/components/home";
 import { PageIntro } from "@/components/page";
-import { gallery } from "@/content/gallery";
-import { allProjects } from "@/content/site";
+import { getContent } from "@/content";
+import { ui } from "@/content/ui";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Photos from Qatar Canadian landscape projects across Qatar, from the QREC racecourse to Al Kharsaah Solar Power Plant.",
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/gallery">): Promise<Metadata> {
+  const { lang } = await params;
+  return pageMeta(lang, "/gallery", ui(lang).meta.pages.gallery);
+}
 
-export default function GalleryPage() {
+export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery">) {
+  const { lang } = await params;
+  const { allProjects, gallery } = getContent(lang);
+  const t = ui(lang).gallery;
   const groups = allProjects.map((p) => ({ slug: p.slug, name: p.short }));
   // Interleave projects (round-robin, in case-study order) so "All" opens on a varied mix.
   const lists = allProjects.map((p) => gallery.filter((ph) => ph.project === p.slug));
@@ -18,13 +22,13 @@ export default function GalleryPage() {
   const photos = Array.from({ length: longest }, (_, i) => lists.map((l) => l[i])).flat().filter((ph) => ph !== undefined);
   return (
     <>
-      <PageIntro title="Project gallery" lead="Photos from our sites across Qatar. Select any photo to view it full screen." />
+      <PageIntro title={t.title} lead={t.lead} />
       <section className="pb-24 md:pb-[7.5rem]">
         <div className="container-site">
           <PhotoGallery photos={photos} groups={groups} eager={3} />
         </div>
       </section>
-      <Cta />
+      <Cta lang={lang} />
     </>
   );
 }

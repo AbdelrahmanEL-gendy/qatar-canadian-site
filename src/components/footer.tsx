@@ -1,17 +1,20 @@
-import Link from "next/link";
-import { company, nav, services } from "@/content/site";
+import { getContent } from "@/content";
+import { ui } from "@/content/ui";
 import { Year } from "./client";
+import Link from "./link";
 import { Icon, Logo, RollLabel } from "./ui";
 
-export function Footer() {
+export function Footer({ lang }: { lang: string }) {
+  const { company, nav, services } = getContent(lang);
+  const t = ui(lang).common;
   const columns = [
     {
-      title: "Company",
-      links: [{ label: "Home", href: "/" }, ...nav, { label: "Contact", href: "/contact" }],
+      title: t.company,
+      links: [{ label: t.home, href: "/" }, ...nav, { label: t.contact, href: "/contact" }],
     },
     {
-      title: "Services",
-      links: services.slice(0, 6).map((s) => ({ label: s.title, href: `/services#${s.slug}` })),
+      title: t.services,
+      links: services.slice(0, 6).map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
     },
   ];
 
@@ -20,17 +23,19 @@ export function Footer() {
       <div className="container-site">
         <div className="grid gap-16 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-8">
           <div>
-            <Link href="/" aria-label="Qatar Canadian Co., home" className="inline-block rounded-sm bg-white px-6 py-5">
+            <Link href="/" aria-label={t.homeAria} className="inline-block rounded-sm bg-white px-6 py-5">
               <Logo />
             </Link>
-            <p className="t-label mt-10 text-sage-300">Talk to our projects team</p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 rounded-sm bg-forest-800 p-1.5 pl-5">
+            <p className="t-label mt-10 text-sage-300">{t.talkToTeam}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-2 rounded-sm bg-forest-800 p-1.5 ps-5">
               <a href={company.phoneHref} className="flex flex-1 items-center gap-3 py-2.5 text-[0.9375rem] font-medium text-white transition-colors hover:text-lime">
                 <Icon name="phone" className="h-4 w-4 text-lime" />
-                <span className="whitespace-nowrap tabular-nums">{company.phone}</span>
+                <span dir="ltr" className="whitespace-nowrap tabular-nums">
+                  {company.phone}
+                </span>
               </a>
               <Link href="/contact" className="btn btn-lime btn-sm">
-                <RollLabel>Request a quote</RollLabel>
+                <RollLabel>{t.requestQuote}</RollLabel>
               </Link>
             </div>
           </div>
@@ -51,25 +56,41 @@ export function Footer() {
               </div>
             ))}
             <div>
-              <h2 className="t-label text-sage-300">Head office</h2>
+              <h2 className="t-label text-sage-300">{t.headOffice}</h2>
               <address className="mt-5 space-y-3 text-[1.0625rem] not-italic">
                 <p>{company.city}</p>
                 <p>
-                  <a href={company.phoneHref} className="tabular-nums transition-colors hover:text-lime">
+                  <a href={company.phoneHref} dir="ltr" className="tabular-nums transition-colors hover:text-lime">
                     {company.phone}
                   </a>
                 </p>
-                <p className="text-sage-300">Farms at Al-Khor, Umm Birka and Abu Samra</p>
+                <p className="text-sage-300">{t.farmsLine}</p>
               </address>
             </div>
           </div>
         </div>
 
-        <div className="rule-dark mt-24 flex flex-col gap-3 border-t pt-8 text-sm text-sage-300 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rule-dark mt-24 flex flex-col gap-3 border-t pt-8 text-sm text-sage-300 lg:flex-row lg:items-center lg:justify-between">
           <p>
-            © <Year /> {company.name} All rights reserved.
+            © <Year /> {company.name}
+            {lang === "ar" ? "، " : " "}
+            {t.rights}
           </p>
-          <p>{company.tagline} · Since {company.founded}</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <Link href="/privacy" className="transition-colors hover:text-lime">
+                {t.privacy}
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="transition-colors hover:text-lime">
+                {t.terms}
+              </Link>
+            </li>
+          </ul>
+          <p>
+            {company.tagline} · {t.since} {company.founded}
+          </p>
         </div>
       </div>
     </footer>

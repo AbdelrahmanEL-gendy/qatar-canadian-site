@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GalleryPhoto } from "@/content/gallery";
+import Link, { useT } from "./link";
 import { Icon } from "./ui";
 
 type Group = { slug: string; name: string };
@@ -28,6 +28,7 @@ export function PhotoGallery({
   /** How many leading photos load eagerly (above-the-fold on the gallery page). */
   eager?: number;
 }) {
+  const t = useT().gallery;
   const [filter, setFilter] = useState(initial);
   const [index, setIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -52,8 +53,11 @@ export function PhotoGallery({
       lastTrigger.current?.focus();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") step(1);
-      if (e.key === "ArrowLeft") step(-1);
+      // Arrow keys follow reading direction: in Arabic, Left moves to the next photo.
+      const forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";
+      const back = forward === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+      if (e.key === forward) step(1);
+      if (e.key === back) step(-1);
     };
     dlg.addEventListener("close", onClose);
     dlg.addEventListener("keydown", onKey);
@@ -68,8 +72,8 @@ export function PhotoGallery({
   return (
     <div>
       {showFilters && (
-        <div role="group" aria-label="Filter photos by project" className="flex flex-wrap gap-2">
-          {[{ slug: "all", name: "All projects" }, ...groups].map((g) => {
+        <div role="group" aria-label={t.filterAria} className="flex flex-wrap gap-2">
+          {[{ slug: "all", name: t.all }, ...groups].map((g) => {
             const count = g.slug === "all" ? photos.length : photos.filter((p) => p.project === g.slug).length;
             if (!count) return null;
             return (
@@ -80,7 +84,7 @@ export function PhotoGallery({
                 onClick={() => setFilter(g.slug)}
                 className="rounded-xs bg-white px-4 py-2.5 text-sm font-semibold text-forest-900 transition-colors hover:bg-sage-100 aria-pressed:bg-forest-900 aria-pressed:text-white"
               >
-                {g.name} <span className="ml-1 font-mono text-xs font-medium tabular-nums opacity-70">{count}</span>
+                {g.name} <span className="ms-1 font-mono text-xs font-medium tabular-nums opacity-70">{count}</span>
               </button>
             );
           })}
@@ -95,8 +99,8 @@ export function PhotoGallery({
             <button
               type="button"
               onClick={(e) => open(i, e.currentTarget)}
-              aria-label={`Open photo: ${p.alt}`}
-              className="group relative block w-full overflow-hidden rounded-sm bg-sage-200 text-left"
+              aria-label={t.openPhoto(p.alt)}
+              className="group relative block w-full overflow-hidden rounded-sm bg-sage-200 text-start"
             >
               <Image
                 src={p.src}
@@ -112,8 +116,8 @@ export function PhotoGallery({
                 <Icon name="expand" className="h-4 w-4 shrink-0" />
               </span>
               {p.kind === "render" && (
-                <span className="absolute top-3 left-3 rounded-xs bg-white/90 px-2 py-1 font-mono text-[0.6875rem] tracking-wide text-forest-900 uppercase">
-                  Render
+                <span className="absolute top-3 start-3 rounded-xs bg-white/90 px-2 py-1 font-mono text-[0.6875rem] tracking-wide text-forest-900 uppercase">
+                  {t.render}
                 </span>
               )}
             </button>
@@ -123,7 +127,7 @@ export function PhotoGallery({
 
       <dialog
         ref={dialogRef}
-        aria-label="Photo viewer"
+        aria-label={t.viewer}
         className="m-0 h-dvh max-h-none w-dvw max-w-none bg-transparent p-0 text-white backdrop:bg-[rgb(4_14_9/0.94)]"
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
@@ -133,9 +137,9 @@ export function PhotoGallery({
           <div className="flex h-full flex-col" onClick={(e) => e.target === e.currentTarget && close()}>
             <div className="flex items-center justify-between gap-4 px-5 pt-4 md:px-8 md:pt-6">
               <p className="font-mono text-sm text-sage-300 tabular-nums">
-                {(index ?? 0) + 1} / {visible.length}
+                <span dir="ltr">{(index ?? 0) + 1} / {visible.length}</span>
               </p>
-              <button type="button" onClick={close} aria-label="Close photo viewer" className="grid h-11 w-11 place-items-center rounded-xs hover:bg-white/10" autoFocus>
+              <button type="button" onClick={close} aria-label={t.closeViewer} className="grid h-11 w-11 place-items-center rounded-xs hover:bg-white/10" autoFocus>
                 <Icon name="close" />
               </button>
             </div>
@@ -152,10 +156,10 @@ export function PhotoGallery({
               />
               {visible.length > 1 && (
                 <>
-                  <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute top-1/2 left-2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xs bg-white/10 hover:bg-white/20 md:left-6">
+                  <button type="button" onClick={() => step(-1)} aria-label={t.prevPhoto} className="absolute top-1/2 start-2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xs bg-white/10 hover:bg-white/20 md:start-6">
                     <Icon name="arrow-left" />
                   </button>
-                  <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute top-1/2 right-2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xs bg-white/10 hover:bg-white/20 md:right-6">
+                  <button type="button" onClick={() => step(1)} aria-label={t.nextPhoto} className="absolute top-1/2 end-2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-xs bg-white/10 hover:bg-white/20 md:end-6">
                     <Icon name="arrow-right" />
                   </button>
                 </>
@@ -164,7 +168,7 @@ export function PhotoGallery({
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 pt-4 pb-6 md:px-8 md:pb-8">
               <p className="max-w-[60ch] text-[0.9375rem] text-white/90">
                 {current.alt}
-                {current.kind === "render" && <span className="ml-2 text-sage-300">(design render)</span>}
+                {current.kind === "render" && <span className="ms-2 text-sage-300">{t.renderNote}</span>}
               </p>
               {showProjectLinks && (
                 <Link href={`/projects/${current.project}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-lime hover:text-lime-300">

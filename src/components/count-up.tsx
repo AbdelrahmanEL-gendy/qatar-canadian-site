@@ -4,10 +4,12 @@ import { useEffect, useRef } from "react";
 
 type Format = "standard" | "compact";
 
-const formatters: Record<Format, Intl.NumberFormat> = {
-  standard: new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }),
-  compact: new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }),
-};
+// Western digits in both languages (as Qatari sites use them); Arabic spells the compact unit ("1 مليون").
+const make = (locale: string): Record<Format, Intl.NumberFormat> => ({
+  standard: new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }),
+  compact: new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }),
+});
+const byLang: Record<string, Record<Format, Intl.NumberFormat>> = { en: make("en-US"), ar: make("ar-QA-u-nu-latn") };
 
 /**
  * Number that counts up from zero the first time it scrolls into view.
@@ -20,12 +22,15 @@ export function CountUp({
   format = "standard",
   suffix = "",
   duration = 1800,
+  lang = "en",
 }: {
   value: number;
   format?: Format;
   suffix?: string;
   duration?: number;
+  lang?: string;
 }) {
+  const formatters = byLang[lang] ?? byLang.en;
   const ref = useRef<HTMLSpanElement>(null);
   const final = formatters[format].format(value) + suffix;
 
@@ -56,7 +61,7 @@ export function CountUp({
       cancelAnimationFrame(raf);
       el.textContent = fmt.format(value) + suffix;
     };
-  }, [value, format, suffix, duration]);
+  }, [value, format, suffix, duration, formatters]);
 
   return (
     <>

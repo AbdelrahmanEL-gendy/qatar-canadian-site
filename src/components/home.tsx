@@ -1,42 +1,49 @@
 import Image from "next/image";
-import Link from "next/link";
-import { clientLogos } from "@/content/clients";
-import { projectRecord } from "@/content/record";
-import { departments, enquiryTypes, faqs, farms, featuredProjects, programmes, services, team, whyRows } from "@/content/site";
+import { getContent } from "@/content";
+import { ui } from "@/content/ui";
 import { DotCarousel, EnquiryForm, HeroMedia, Slider } from "./client";
 import { CountUp } from "./count-up";
+import Link from "./link";
 import { ProjectCard } from "./page";
 import { Button, Icon, Reveal } from "./ui";
 
-/* 1. Hero: copy anchored bottom-left over the drifting aerial */
-export function Hero() {
+type L = { lang: string };
+
+const reel = [
+  { src: "/images/reel/qrec-oval-green.webp", position: "50% 46%", mobilePosition: "12% 50%" },
+  { src: "/images/reel/al-maha-day.webp", position: "42% 62%" },
+  { src: "/images/reel/al-sadd-pitch.webp", position: "62% 50%", mobilePosition: "30% 50%" },
+  { src: "/images/reel/qrec-turf-green.webp", position: "45% 45%", mobilePosition: "78% 50%" },
+  { src: "/images/reel/al-khor-park-green.webp", position: "45% 50%" },
+  { src: "/images/reel/al-maha-night.webp", position: "58% 62%", mobilePosition: "46% 70%" },
+];
+
+/* 1. Hero: copy anchored bottom-start over the drifting aerial */
+export function Hero({ lang }: L) {
+  const t = ui(lang);
   return (
     <section className="on-dark relative isolate h-[100svh] max-h-[56.25rem] min-h-[40rem] overflow-hidden bg-forest-950 text-white">
       <HeroMedia
-        slides={[
-          { src: "/images/reel/qrec-oval-green.webp", project: "Qatar Racing & Equestrian Club", position: "50% 46%", mobilePosition: "12% 50%", alt: "Aerial of the Qatar Racing & Equestrian Club racecourse, its turf track and planted infield" },
-          { src: "/images/reel/al-maha-day.webp", project: "Al Maha Island, Lusail", position: "42% 62%", alt: "" },
-          { src: "/images/reel/al-sadd-pitch.webp", project: "Al-Sadd Stadium", position: "62% 50%", mobilePosition: "30% 50%", alt: "" },
-          { src: "/images/reel/qrec-turf-green.webp", project: "Qatar Racing & Equestrian Club", position: "45% 45%", mobilePosition: "78% 50%", alt: "" },
-          { src: "/images/reel/al-khor-park-green.webp", project: "Al-Khor Heritage Park", position: "45% 50%", alt: "" },
-          { src: "/images/reel/al-maha-night.webp", project: "Al Maha Island, Lusail", position: "58% 62%", mobilePosition: "46% 70%", alt: "" },
-        ]}
+        slides={reel.map((r, i) => {
+          const copy: { project: string; alt?: string } = t.home.reel[i];
+          return { ...r, project: copy.project, alt: copy.alt ?? "" };
+        })}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_20_13/0.38)_0%,rgb(4_20_13/0.2)_38%,rgb(4_20_13/0.86)_100%),linear-gradient(90deg,rgb(4_20_13/0.5)_0%,rgb(4_20_13/0)_70%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgb(4_20_13/0.38)_0%,rgb(4_20_13/0.2)_38%,rgb(4_20_13/0.86)_100%),linear-gradient(90deg,rgb(4_20_13/0.5)_0%,rgb(4_20_13/0)_70%)] rtl:bg-[linear-gradient(180deg,rgb(4_20_13/0.38)_0%,rgb(4_20_13/0.2)_38%,rgb(4_20_13/0.86)_100%),linear-gradient(270deg,rgb(4_20_13/0.5)_0%,rgb(4_20_13/0)_70%)]"
       />
       <div className="container-site relative flex h-full flex-col justify-end pt-[9.5rem] pb-12 md:pb-16">
         <h1 className="t-display intro max-w-[11.5em]" style={{ ["--intro-delay" as string]: "150ms" }}>
-          Landscapes engineered for Qatar&rsquo;s climate
+          {t.home.heroTitle}
         </h1>
         <p className="intro mt-6 max-w-[36rem] text-[1.0625rem] leading-snug text-white/90 md:mt-7 md:text-lg" style={{ ["--intro-delay" as string]: "380ms" }}>
-          Design, build and maintenance since 2003 for government, developers and main contractors, supplied from our own farms.
+          {t.home.heroLead}
         </p>
         <div className="intro mt-8 flex flex-wrap gap-3 md:mt-10" style={{ ["--intro-delay" as string]: "520ms" }}>
-          <Button href="/contact">Request a quote</Button>
+          <Button href="/contact">{t.common.requestQuote}</Button>
           <Button href="/services" variant="white">
-            Our services
+            {t.home.ourServices}
           </Button>
         </div>
       </div>
@@ -45,25 +52,27 @@ export function Hero() {
 }
 
 /* 1a. Key figures, counted up on first view */
-export function Stats() {
+export function Stats({ lang }: L) {
+  const t = ui(lang).home;
+  const { record } = getContent(lang);
   const items = [
-    { value: 20, suffix: "+", unit: "", label: "Years of landscape engineering in Qatar, since 2003" },
-    { value: projectRecord.length, suffix: "", unit: "", label: "Governmental and private projects on record" },
-    { value: 250000, suffix: "", unit: "m²", label: "Of our own farms and nurseries at Al-Khor, Umm Birka and Abu Samra" },
-    { value: 1000000, suffix: "", unit: "m²", label: "Paspalum carpet grass grown on our farms each year", compact: true },
-  ];
+    { value: 20, suffix: "+", unit: "" },
+    { value: record.length, suffix: "", unit: "" },
+    { value: 250000, suffix: "", unit: t.m2 },
+    { value: 1000000, suffix: "", unit: t.m2, compact: true },
+  ].map((s, i) => ({ ...s, label: t.stats[i] }));
   return (
     <section aria-labelledby="stats-title" className="pt-16 pb-14 md:pt-24 md:pb-20">
       <h2 id="stats-title" className="sr-only">
-        Qatar Canadian in figures
+        {t.statsTitle}
       </h2>
       <Reveal as="div" className="container-site">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-0">
           {items.map((s, i) => (
-            <div key={s.label} className={`flex flex-col-reverse lg:px-8 rule ${i === 0 ? "lg:pl-0" : "lg:border-l"}`}>
+            <div key={s.label} className={`flex flex-col-reverse lg:px-8 rule ${i === 0 ? "lg:ps-0" : "lg:border-s"}`}>
               <dt className="mt-4 max-w-[17rem] text-[0.9375rem] leading-snug text-sage-700">{s.label}</dt>
               <dd className="flex items-baseline gap-1.5 text-[clamp(2.25rem,1.4rem+3.2vw,4.5rem)] leading-none font-semibold tracking-[-0.03em] text-forest-900 tabular-nums">
-                <CountUp value={s.value} suffix={s.suffix} format={s.compact ? "compact" : "standard"} />
+                <CountUp value={s.value} suffix={s.suffix} format={s.compact ? "compact" : "standard"} lang={lang} />
                 {s.unit && <span className="text-[0.42em] font-medium tracking-normal text-forest-700">{s.unit}</span>}
               </dd>
             </div>
@@ -75,18 +84,20 @@ export function Stats() {
 }
 
 /* 1b. Client logo strip, from the portfolio's "Our Clients" wall */
-export function ClientStrip() {
-  const n = clientLogos.length;
+export function ClientStrip({ lang }: L) {
+  const { clients } = getContent(lang);
+  const n = clients.length;
   return (
     <section aria-labelledby="clients-title" className="rule overflow-hidden border-y py-14 md:py-[4.5rem]">
       <div className="container-site">
         <h2 id="clients-title" className="t-label text-sage-600">
-          Clients across government, hospitality and contracting
+          {ui(lang).home.clientsTitle}
         </h2>
       </div>
-      <div className="mt-10 [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)] md:mt-12 motion-reduce:[mask-image:none]">
+      {/* The marquee runs left to right in both languages, so its track is pinned LTR. */}
+      <div dir="ltr" className="mt-10 [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)] md:mt-12 motion-reduce:[mask-image:none]">
         <ul className="flex w-max animate-[marquee_80s_linear_infinite] items-center hover:[animation-play-state:paused] motion-reduce:mx-auto motion-reduce:w-full motion-reduce:max-w-[86.5rem] motion-reduce:px-5 motion-reduce:animate-none motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-10">
-          {[...clientLogos, ...clientLogos].map((c, i) => {
+          {[...clients, ...clients].map((c, i) => {
             const copy = i >= n;
             return (
               <li key={`${c.slug}-${i}`} aria-hidden={copy || undefined} className={`shrink-0 px-7 md:px-11 ${copy ? "motion-reduce:hidden" : ""}`}>
@@ -109,32 +120,32 @@ export function ClientStrip() {
 }
 
 /* 2. About */
-export function Team() {
+export function Team({ lang }: L) {
+  const t = ui(lang).home;
+  const { team, departments } = getContent(lang);
   return (
     <section className="py-24 md:py-[7.5rem]" aria-labelledby="team">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-20">
           <div>
             <Reveal as="p" className="t-label text-sage-600">
-              The team
+              {t.teamLabel}
             </Reveal>
             <Reveal as="h2" id="team" delay={80} className="t-h2 mt-5 max-w-[12em] text-forest-900">
-              The people behind every project.
+              {t.teamTitle}
             </Reveal>
           </div>
           <Reveal delay={160} className="max-w-[30rem]">
-            <p className="text-[1.0625rem] leading-relaxed text-sage-700">
-              A structured core team, from site support and technical staff to top management, with more than 20 years in landscape engineering and maintenance in Qatar.
-            </p>
+            <p className="text-[1.0625rem] leading-relaxed text-sage-700">{t.teamText}</p>
             <Button href="/about" variant="dark" className="mt-8">
-              About the company
+              {t.aboutCompany}
             </Button>
           </Reveal>
         </div>
 
         <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-20 lg:grid-cols-4 lg:gap-8">
           {team.map((m, i) => (
-            <Reveal as="li" key={m.name} delay={i * 90} className="flex flex-col items-center text-center">
+            <Reveal as="li" key={m.photo} delay={i * 90} className="flex flex-col items-center text-center">
               <div className="relative aspect-square w-full max-w-[13.5rem] rounded-full bg-sage-200 p-[3px] ring-1 ring-forest-900/10">
                 <Image src={m.photo} alt={`${m.title} ${m.name}`} width={328} height={328} sizes="216px" className="h-full w-full rounded-full object-cover" />
               </div>
@@ -149,7 +160,7 @@ export function Team() {
 
         <Reveal delay={120} className="rule mt-16 border-t pt-6 md:mt-20">
           <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-sage-700">
-            <span className="t-label text-sage-600">Departments</span>
+            <span className="t-label text-sage-600">{t.departments}</span>
             {departments.map((d) => (
               <span key={d}>{d}</span>
             ))}
@@ -160,22 +171,24 @@ export function Team() {
   );
 }
 
-export function ServicesSlider() {
+export function ServicesSlider({ lang }: L) {
+  const t = ui(lang).home;
+  const { services } = getContent(lang);
   return (
     <section className="pt-8 pb-28 md:pt-[7.5rem] md:pb-[12.5rem]">
       <div className="container-site flex flex-wrap items-end justify-between gap-6">
         <Reveal as="h2" className="t-h2 text-forest-900">
-          Services &amp; supply
+          {t.servicesTitle}
         </Reveal>
         <Reveal delay={100}>
-          <Button href="/services">See all</Button>
+          <Button href="/services">{t.seeAll}</Button>
         </Reveal>
       </div>
       <Reveal delay={150} className="mt-12 md:mt-14">
-        <Slider label="Services">
+        <Slider label={t.servicesLabel}>
           {services.map((s) => (
             <li key={s.slug} className="w-[min(85vw,34.125rem)] shrink-0 snap-start">
-              <Link href={`/services#${s.slug}`} className="group block">
+              <Link href={`/services/${s.slug}`} className="group block">
                 <div className="relative aspect-[546/326] overflow-hidden rounded-sm bg-sage-200">
                   <Image
                     src={s.image}
@@ -197,33 +210,31 @@ export function ServicesSlider() {
 }
 
 /* 4. Why Qatar Canadian (dark) */
-export function Why() {
+export function Why({ lang }: L) {
+  const t = ui(lang).home;
+  const { whyRows } = getContent(lang);
   return (
     <section className="on-dark bg-forest-950 py-20 text-white">
       <div className="container-site">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col justify-between gap-12">
             <Reveal as="h2" className="t-display max-w-[7em] text-lime">
-              Why Qatar Canadian
+              {t.whyTitle}
             </Reveal>
             <Reveal delay={150} className="max-w-[35rem]">
-              <p className="text-[0.9375rem] leading-relaxed text-mist">
-                Appoint Qatar Canadian and design, supply and installation sit with one accountable team. Our engineers plan the irrigation, drainage and planting, our farms grow the grass and plants, and our crews install and maintain them.
-              </p>
-              <p className="mt-4 text-[0.9375rem] leading-relaxed text-mist">
-                Ministries, developers and main contractors have relied on that since 2003.
-              </p>
+              <p className="text-[0.9375rem] leading-relaxed text-mist">{t.whyP1}</p>
+              <p className="mt-4 text-[0.9375rem] leading-relaxed text-mist">{t.whyP2}</p>
               <Button href="/about" className="mt-9">
-                About the company
+                {t.aboutCompany}
               </Button>
             </Reveal>
           </div>
           <div className="relative min-h-[28rem] sm:min-h-[37rem] lg:min-h-[46.25rem]">
-            <Reveal delay={100} className="absolute top-0 right-0 h-[78%] w-[72%] overflow-hidden rounded-sm lg:w-[78%]">
-              <Image src="/images/why-course.webp" alt="Aerial of the QREC racecourse, turf and planted grounds" fill sizes="(min-width: 1024px) 515px, 72vw" className="object-cover" />
+            <Reveal delay={100} className="absolute top-0 end-0 h-[78%] w-[72%] overflow-hidden rounded-sm lg:w-[78%]">
+              <Image src="/images/why-course.webp" alt={t.whyImgA} fill sizes="(min-width: 1024px) 515px, 72vw" className="object-cover" />
             </Reveal>
-            <Reveal delay={250} className="absolute bottom-0 left-0 h-[50%] w-[44%] overflow-hidden rounded-sm ring-8 ring-forest-950 lg:left-[11%]">
-              <Image src="/images/why-small.webp" alt="Planting a tree at the Al Kharsaah site" fill sizes="(min-width: 1024px) 290px, 44vw" className="object-cover" />
+            <Reveal delay={250} className="absolute bottom-0 start-0 h-[50%] w-[44%] overflow-hidden rounded-sm ring-8 ring-forest-950 lg:start-[11%]">
+              <Image src="/images/why-small.webp" alt={t.whyImgB} fill sizes="(min-width: 1024px) 290px, 44vw" className="object-cover" />
             </Reveal>
           </div>
         </div>
@@ -248,22 +259,24 @@ export function Why() {
 }
 
 /* 5. Projects stack */
-export function Projects() {
+export function Projects({ lang }: L) {
+  const t = ui(lang).home;
+  const { featuredProjects } = getContent(lang);
   return (
     <section className="py-24 md:py-[7.5rem]">
       <div className="container-site">
         <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
-          Projects delivered across Qatar
+          {t.projectsTitle}
         </Reveal>
         <ul className="mx-auto mt-14 max-w-[70.5rem] space-y-8 md:mt-16 md:space-y-14">
           {featuredProjects.map((p) => (
             <Reveal as="li" key={p.slug}>
-              <ProjectCard p={p} />
+              <ProjectCard p={p} lang={lang} />
             </Reveal>
           ))}
         </ul>
         <div className="mt-14 flex justify-center md:mt-16">
-          <Button href="/projects">Explore all projects</Button>
+          <Button href="/projects">{t.exploreProjects}</Button>
         </div>
       </div>
     </section>
@@ -271,18 +284,20 @@ export function Projects() {
 }
 
 /* 6. Programmes carousel (takes Greengrow's testimonial slot; no quotes are invented) */
-export function Programmes() {
+export function Programmes({ lang }: L) {
+  const t = ui(lang).home;
+  const { programmes } = getContent(lang);
   return (
     <section className="on-dark relative isolate overflow-hidden py-16 text-white md:py-20">
       <Image src="/images/svc-contracting.webp" alt="" fill sizes="100vw" className="-z-20 scale-110 object-cover blur-[18px]" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-forest-950/70" />
       <div className="container-site">
         <Reveal as="h2" className="t-h2 max-w-[10em]">
-          Trusted on Qatar&rsquo;s largest landscapes
+          {t.programmesTitle}
         </Reveal>
       </div>
       <Reveal delay={150} className="mt-12 md:mt-16">
-        <DotCarousel count={programmes.length} label="Programmes">
+        <DotCarousel count={programmes.length} label={t.programmesLabel}>
           {programmes.map((p) => (
             <li key={p.project} className="w-[min(88vw,70.5rem)] shrink-0 snap-start">
               <article className="grid h-full gap-3 rounded-sm bg-white p-3 text-forest-900 md:grid-cols-[minmax(0,26.25rem)_1fr]">
@@ -310,12 +325,14 @@ export function Programmes() {
 }
 
 /* 7. FAQ */
-export function Faq() {
+export function Faq({ lang }: L) {
+  const t = ui(lang).home;
+  const { faqs } = getContent(lang);
   return (
     <section className="py-24 md:py-[7.5rem]">
       <div className="container-site">
         <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
-          Questions clients ask us
+          {t.faqTitle}
         </Reveal>
         <Reveal delay={150} className="mx-auto mt-14 max-w-[55.5rem] space-y-3 md:mt-16">
           {faqs.map((f, i) => (
@@ -336,12 +353,14 @@ export function Faq() {
 }
 
 /* 8. Farms (takes Greengrow's blog slot) */
-export function Farms() {
+export function Farms({ lang }: L) {
+  const t = ui(lang).home;
+  const { farms } = getContent(lang);
   return (
     <section className="pb-24 md:pt-[7.5rem] md:pb-[7.5rem]">
       <div className="container-site">
         <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
-          Grown on our own farms
+          {t.farmsTitle}
         </Reveal>
         <ul className="mt-14 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-3">
           {farms.map((f, i) => (
@@ -361,7 +380,7 @@ export function Farms() {
           ))}
         </ul>
         <div className="mt-14 flex justify-center md:mt-16">
-          <Button href="/supply">Farms &amp; supply</Button>
+          <Button href="/supply">{t.farmsSupply}</Button>
         </div>
       </div>
     </section>
@@ -369,7 +388,9 @@ export function Farms() {
 }
 
 /* 9. CTA with enquiry form */
-export function Cta() {
+export function Cta({ lang }: L) {
+  const t = ui(lang).home;
+  const { enquiryTypes } = getContent(lang);
   return (
     <section id="enquire" className="relative isolate overflow-hidden pt-24 pb-16 md:pt-[7.5rem] md:pb-[6.5rem]">
       <Image src="/images/cta-bg.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
@@ -377,19 +398,17 @@ export function Cta() {
       <div className="container-site">
         <Reveal className="grid gap-8 rounded-sm bg-white p-3 md:p-5 lg:grid-cols-[minmax(0,36rem)_1fr] lg:gap-12">
           <figure className="relative hidden min-h-[50rem] overflow-hidden rounded-xs lg:block">
-            <Image src="/images/cta-card.webp" alt="Turf and club circuit at the Qatar Racing & Equestrian Club" fill sizes="576px" className="object-cover" />
+            <Image src="/images/cta-card.webp" alt={t.ctaImgAlt} fill sizes="576px" className="object-cover" />
             <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(11_33_23/0.85))]" />
             <figcaption className="absolute inset-x-8 bottom-8 text-white">
-              <p className="t-h5">Qatar Racing &amp; Equestrian Club</p>
-              <p className="mt-2 text-sm">Club circuit, park, parking and shading</p>
-              <p className="text-sm text-white/80">Doha, completed 2023</p>
+              <p className="t-h5">{t.ctaCaptionTitle}</p>
+              <p className="mt-2 text-sm">{t.ctaCaptionScope}</p>
+              <p className="text-sm text-white/80">{t.ctaCaptionMeta}</p>
             </figcaption>
           </figure>
-          <div className="px-3 py-6 md:px-4 lg:py-8 lg:pr-10">
-            <h2 className="t-h5 text-forest-900">Start your next project</h2>
-            <p className="mt-2 mb-8 max-w-[44ch] text-sage-700">
-              Tell us about the site and scope. We quote for design, contracting, supply and maintenance.
-            </p>
+          <div className="px-3 py-6 md:px-4 lg:py-8 lg:pe-10">
+            <h2 className="t-h5 text-forest-900">{t.ctaTitle}</h2>
+            <p className="mt-2 mb-8 max-w-[44ch] text-sage-700">{t.ctaText}</p>
             <EnquiryForm enquiryTypes={enquiryTypes} />
           </div>
         </Reveal>

@@ -333,3 +333,46 @@
     border-color: #a33a2b;
   }
 }
+
+/*
+  Arabic (/ar, and the Arabic half of the global 404). Unlayered on purpose so it wins over the
+  utility layer, and keyed on :lang(ar) so it follows the language wherever it appears:
+  - an Arabic face first, with the Latin faces behind it for numbers and brand names;
+  - no letter-spacing, because tracking pulls joined Arabic letters apart;
+  - taller lines so dots, hamzas and descenders are never clipped.
+  LTR islands inside Arabic pages (the logo lockup, phone numbers) keep their own settings.
+*/
+[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-arabic), var(--font-plex-mono), ui-monospace, monospace;
+  font-family: var(--font-sans);
+}
+:lang(ar):not([dir="ltr"], [dir="ltr"] *) {
+  letter-spacing: 0;
+}
+body:lang(ar) {
+  line-height: 1.7;
+}
+.t-display:lang(ar) {
+  line-height: 1.2;
+}
+.t-h2:lang(ar) {
+  line-height: 1.25;
+}
+.t-h5:lang(ar) {
+  line-height: 1.5;
+}
+.t-label:lang(ar) {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.btn:lang(ar) {
+  line-height: 1.7;
+}
+.btn:lang(ar) .btn-roll {
+  height: 1.7em;
+}
+.leading-none:lang(ar):not([dir="ltr"] *),
+.leading-tight:lang(ar):not([dir="ltr"] *) {
+  line-height: 1.35;
+}

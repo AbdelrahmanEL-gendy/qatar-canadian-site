@@ -1,43 +1,68 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoGallery } from "@/components/gallery";
 import { Cta } from "@/components/home";
+import Link from "@/components/link";
 import { ProjectTile } from "@/components/page";
 import { Button, Icon, Reveal } from "@/components/ui";
-import { galleryFor } from "@/content/gallery";
-import { allProjects, services } from "@/content/site";
+import { getContent } from "@/content";
+import { services as serviceSlugs } from "@/content/site";
+import { ui } from "@/content/ui";
+import { SITE_URL, absolute, breadcrumbLd, ldJson, pageMeta } from "@/lib/seo";
 
 // Every service page is prerendered from generateStaticParams; unknown slugs 404.
 export const instant = false;
 
 export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+  return serviceSlugs.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/services/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const s = services.find((x) => x.slug === slug);
+  const { lang, slug } = await params;
+  const s = getContent(lang).services.find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: s.title, description: s.summary };
+  return pageMeta(lang, `/services/${slug}`, {
+    title: s.title,
+    description: s.summary,
+    image: { url: s.banner ?? s.image, width: 1600, height: 900, alt: s.alt },
+  });
 }
 
 export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
-  const { slug } = await params;
+  const { lang, slug } = await params;
+  const { services, allProjects, galleryFor, nav } = getContent(lang);
+  const t = ui(lang);
   const s = services.find((x) => x.slug === slug);
   if (!s) notFound();
   const related = s.projects.map((p) => allProjects.find((x) => x.slug === p)).filter((p) => p !== undefined);
   const photos = s.photos.map((src) => galleryFor(src)).filter((p) => p !== undefined);
   const others = services.filter((x) => x.slug !== s.slug);
+  const ld = [
+    breadcrumbLd(lang, [
+      { name: t.common.home, path: "/" },
+      { name: nav.find((n) => n.href === "/services")?.label ?? t.common.allServices, path: "/services" },
+      { name: s.title, path: `/services/${s.slug}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: s.title,
+      description: s.summary,
+      url: absolute(lang, `/services/${s.slug}`),
+      areaServed: { "@type": "Country", name: lang === "ar" ? "قطر" : "Qatar" },
+      provider: { "@id": `${SITE_URL}/#organization` },
+    },
+  ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ld)} />
       <section className="pt-[9.5rem] pb-14 md:pt-[11.5rem] md:pb-16">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-8">
           <div>
             <Link href="/services" className="intro inline-flex items-center gap-2 text-sm font-semibold text-sage-700 transition-colors hover:text-forest-900">
-              <Icon name="arrow-left" className="h-4 w-4" /> All services
+              <Icon name="arrow-left" className="h-4 w-4" /> {t.common.allServices}
             </Link>
             <h1 className="t-h2 intro mt-6 max-w-[11em] text-forest-900" style={{ ["--intro-delay" as string]: "150ms" }}>
               {s.title}
@@ -46,9 +71,9 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           <div className="intro flex flex-col justify-end lg:max-w-[33rem] lg:justify-self-end" style={{ ["--intro-delay" as string]: "300ms" }}>
             <p className="text-lg leading-snug text-sage-700">{s.summary}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/contact">Request a quote</Button>
+              <Button href="/contact">{t.common.requestQuote}</Button>
               <Button href="/projects" variant="mist">
-                See our projects
+                {t.service.seeProjects}
               </Button>
             </div>
           </div>
@@ -63,8 +88,8 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
 
       <section className="py-20 md:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-8">
-          <Reveal className="lg:pr-12">
-            <p className="t-label text-sage-600">Overview</p>
+          <Reveal className="lg:pe-12">
+            <p className="t-label text-sage-600">{t.services.overview}</p>
             <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-1">
               {s.facts.map((f) => (
                 <div key={f.label} className="rule flex flex-col-reverse border-t pt-4">
@@ -88,7 +113,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       <section className="on-dark bg-forest-950 py-20 text-white md:py-28" aria-labelledby="included">
         <div className="container-site">
           <Reveal as="h2" id="included" className="t-h2 max-w-[12em] text-white">
-            What the service covers
+            {t.service.covers}
           </Reveal>
           <div className={`mt-14 grid gap-12 ${s.groups.length > 1 ? "lg:grid-cols-2 lg:gap-16" : ""}`}>
             {s.groups.map((g, gi) => (
@@ -112,7 +137,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         <section className="pt-20 md:pt-28" aria-labelledby="photos">
           <div className="container-site">
             <Reveal as="h2" id="photos" className="t-h2 max-w-[12em] text-forest-900">
-              On site
+              {t.service.onSite}
             </Reveal>
             <Reveal delay={120} className="mt-12">
               <PhotoGallery photos={photos} groups={related.map((p) => ({ slug: p.slug, name: p.short }))} showFilters={false} />
@@ -126,11 +151,11 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           <div className="container-site">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Reveal as="h2" id="delivered" className="t-h2 max-w-[12em] text-forest-900">
-                Where we have delivered it
+                {t.service.delivered}
               </Reveal>
               <Reveal delay={100}>
                 <Button href="/projects" variant="dark">
-                  All projects
+                  {t.common.allProjects}
                 </Button>
               </Reveal>
             </div>
@@ -148,7 +173,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       <section className="pb-20 md:pb-28" aria-labelledby="other-services">
         <div className="container-site">
           <h2 id="other-services" className="t-label text-sage-600">
-            Other services
+            {t.service.others}
           </h2>
           <ul className="mt-6 grid gap-px overflow-hidden rounded-sm bg-sage-200 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
@@ -158,7 +183,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                     <span className="block font-semibold text-forest-900">{o.title}</span>
                     <span className="mt-1 block text-sm text-sage-700">{o.subtitle}</span>
                   </span>
-                  <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-forest-700 transition-transform group-hover:translate-x-0.5" />
+                  <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-forest-700 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
                 </Link>
               </li>
             ))}
@@ -166,7 +191,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         </div>
       </section>
 
-      <Cta />
+      <Cta lang={lang} />
     </>
   );
 }

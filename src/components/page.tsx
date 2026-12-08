@@ -1,7 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "./link";
 import type { ReactNode } from "react";
 import type { Project } from "@/content/site";
+import { ui } from "@/content/ui";
 import { Button, Icon, Reveal, SpecRow } from "./ui";
 
 /** Inner-page title block (Greengrow's left-aligned 72px page heading). */
@@ -68,23 +69,24 @@ export function WideImage({ src, alt, priority = false }: { src: string; alt: st
   );
 }
 
-export function ProjectCard({ p, priority = false }: { p: Project; priority?: boolean }) {
+export function ProjectCard({ p, lang, priority = false }: { p: Project; lang: string; priority?: boolean }) {
+  const t = ui(lang).common;
   return (
     <article className="grid gap-6 rounded-sm bg-white p-3 md:grid-cols-[minmax(0,33.125rem)_1fr] md:gap-8">
       <div className="relative aspect-square overflow-hidden rounded-xs bg-sage-200">
         <Image src={p.image} alt={p.alt} fill priority={priority} sizes="(min-width: 768px) 530px, 100vw" className="object-cover" />
       </div>
-      <div className="flex flex-col px-2 pt-2 pb-4 md:px-0 md:pt-5 md:pr-8">
+      <div className="flex flex-col px-2 pt-2 pb-4 md:px-0 md:pt-5 md:pe-8">
         <h3 className="t-h5 text-forest-900">{p.name}</h3>
         <dl className="mt-8 space-y-5 md:mt-12">
-          <SpecRow label="Client" value={p.client} />
-          {p.contractor && <SpecRow label="Main contractor" value={p.contractor} />}
-          {p.completed && <SpecRow label="Completed" value={p.completed} />}
-          <SpecRow label="Scope" value={p.scope} />
+          <SpecRow label={t.client} value={p.client} />
+          {p.contractor && <SpecRow label={t.mainContractor} value={p.contractor} />}
+          {p.completed && <SpecRow label={t.completed} value={p.completed} />}
+          <SpecRow label={t.scope} value={p.scope} />
         </dl>
         <div className="mt-8 md:mt-auto md:pt-10">
-          <Button href={`/projects/${p.slug}`} variant="mist" aria-label={`View project: ${p.name}`}>
-            View project
+          <Button href={`/projects/${p.slug}`} variant="mist" aria-label={t.viewProjectAria(p.name)}>
+            {t.viewProject}
           </Button>
         </div>
       </div>
@@ -112,7 +114,7 @@ export function ProjectTile({ p }: { p: Project }) {
             {p.completed ? `${p.client} · ${p.completed}` : p.client}
           </p>
         </div>
-        <Icon name="arrow-up-right" className="mt-0.5 h-5 w-5 shrink-0 text-forest-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <Icon name="arrow-up-right" className="mt-0.5 h-5 w-5 shrink-0 text-forest-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:group-hover:-translate-x-0.5" />
       </div>
     </Link>
   );
@@ -122,15 +124,15 @@ export function ProjectTile({ p }: { p: Project }) {
 export function Marquee({ text }: { text: string }) {
   const items = Array.from({ length: 6 }, (_, i) => i);
   return (
-    <div aria-hidden="true" className="overflow-hidden py-10 select-none md:py-16">
+    <div aria-hidden="true" dir="ltr" className="overflow-hidden py-10 select-none md:py-16">
       <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-[0.35em] text-[clamp(4.5rem,3rem+7vw,10rem)] leading-none font-semibold tracking-[-0.03em] text-lime motion-reduce:animate-none">
         {items.map((i) => (
-          <span key={i} className="whitespace-nowrap">
+          <span key={i} dir="auto" className="whitespace-nowrap">
             {text}
           </span>
         ))}
         {items.map((i) => (
-          <span key={`b${i}`} className="whitespace-nowrap">
+          <span key={`b${i}`} dir="auto" className="whitespace-nowrap">
             {text}
           </span>
         ))}

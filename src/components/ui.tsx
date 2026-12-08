@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "./link";
 import type { ComponentProps, ReactNode } from "react";
 
 type Variant = "lime" | "white" | "dark" | "mist";
@@ -53,7 +53,7 @@ export function Logo({ tone = "dark", className = "", priority = false }: { tone
   // height (the leaf tip rises above it): cap top of the name on the ring's top edge,
   // baseline of the tagline on its bottom edge. The tagline is tracked to the name's width.
   return (
-    <span className={`inline-flex items-start text-base sm:text-[1.25rem] ${className}`}>
+    <span dir="ltr" style={{ fontFamily: "var(--font-archivo), ui-sans-serif, sans-serif" }} className={`inline-flex items-start text-[0.875rem] min-[380px]:text-base sm:text-[1.25rem] ${className}`}>
       <Image src="/brand/qcc-mark.png" alt="" width={836} height={492} className="h-[1.7em] w-auto shrink-0" priority={priority} />
       <span className="mt-[0.159em] ml-[0.6em] flex h-[1.527em] flex-col justify-between whitespace-nowrap">
         <span
@@ -73,6 +73,9 @@ export function Logo({ tone = "dark", className = "", priority = false }: { tone
 
 type IconName = "leaf" | "compass" | "wrench" | "arrow-left" | "arrow-right" | "plus" | "phone" | "pause" | "play" | "menu" | "close" | "arrow-up-right" | "chevron-down" | "expand";
 
+// Directional arrows mirror in right-to-left pages; play, plus, phone and the rest do not.
+const mirrored: IconName[] = ["arrow-left", "arrow-right", "arrow-up-right"];
+
 export function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
   const common = {
     viewBox: "0 0 24 24",
@@ -81,7 +84,7 @@ export function Icon({ name, className = "h-5 w-5" }: { name: IconName; classNam
     strokeWidth: 1.5,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
-    className,
+    className: mirrored.includes(name) ? `${className} rtl:-scale-x-100` : className,
     "aria-hidden": true,
   };
   switch (name) {

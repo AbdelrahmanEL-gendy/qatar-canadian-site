@@ -1,30 +1,43 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PhotoGallery } from "@/components/gallery";
 import { Cta } from "@/components/home";
+import Link from "@/components/link";
 import { ProjectTile } from "@/components/page";
 import { Icon, Reveal, SpecRow } from "@/components/ui";
-import { projectPhotos } from "@/content/gallery";
-import { allProjects, services } from "@/content/site";
+import { getContent } from "@/content";
+import { allProjects as projectSlugs } from "@/content/site";
+import { ui } from "@/content/ui";
+import { breadcrumbLd, ldJson, metaDescription, pageMeta } from "@/lib/seo";
 
 // Every project page is prerendered from generateStaticParams; unknown slugs 404.
 export const instant = false;
 
 export function generateStaticParams() {
-  return allProjects.map((p) => ({ slug: p.slug }));
+  return projectSlugs.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[slug]">): Promise<Metadata> {
-  const { slug } = await params;
-  const p = allProjects.find((x) => x.slug === slug);
+  const { lang, slug } = await params;
+  const p = getContent(lang).allProjects.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.name, description: p.description };
+  return pageMeta(lang, `/projects/${slug}`, {
+    title: p.name,
+    // A short factual summary for search results; the long case-study text stays on the page.
+    description: metaDescription(
+      lang === "ar"
+        ? `${p.name}: ${p.headline}. ${p.scope}. العميل: ${p.client}${p.completed ? `، ${p.completed}` : ""}.`
+        : `${p.name}: ${p.headline}. ${p.scope}. Client: ${p.client}${p.completed ? `, ${p.completed}` : ""}.`,
+    ),
+    image: { url: p.wide, width: 1600, height: 700, alt: p.wideAlt },
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/[lang]/projects/[slug]">) {
-  const { slug } = await params;
+  const { lang, slug } = await params;
+  const { allProjects, services, projectPhotos, nav } = getContent(lang);
+  const t = ui(lang);
   const i = allProjects.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const p = allProjects[i];
@@ -32,14 +45,20 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   const others = [1, 2, 3].map((k) => allProjects[(i + k) % allProjects.length]);
   const photos = projectPhotos(p.slug).filter((ph) => ph.src !== p.wide);
   const usedServices = services.filter((s) => s.projects.includes(p.slug));
+  const crumbs = breadcrumbLd(lang, [
+    { name: t.common.home, path: "/" },
+    { name: nav.find((n) => n.href === "/projects")?.label ?? t.common.allProjects, path: "/projects" },
+    { name: p.name, path: `/projects/${p.slug}` },
+  ]);
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(crumbs)} />
       <section className="pt-[9.5rem] pb-14 md:pt-[11.5rem] md:pb-20">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-8">
           <div>
             <Link href="/projects" className="intro inline-flex items-center gap-2 text-sm font-semibold text-sage-700 transition-colors hover:text-forest-900">
-              <Icon name="arrow-left" className="h-4 w-4" /> All projects
+              <Icon name="arrow-left" className="h-4 w-4" /> {t.common.allProjects}
             </Link>
             <h1 className="t-h2 intro mt-6 max-w-[11em] text-forest-900" style={{ ["--intro-delay" as string]: "150ms" }}>
               {p.name}
@@ -50,11 +69,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </div>
           <div className="intro w-full lg:max-w-[30rem] lg:justify-self-end lg:pt-12" style={{ ["--intro-delay" as string]: "300ms" }}>
             <dl className="space-y-5">
-              <SpecRow label="Client" value={p.client} />
-              {p.contractor && <SpecRow label="Main contractor" value={p.contractor} />}
-              {p.location && <SpecRow label="Location" value={p.location} />}
-              <SpecRow label="Project type" value={p.type} />
-              {p.completed && <SpecRow label="Completed" value={p.completed} />}
+              <SpecRow label={t.common.client} value={p.client} />
+              {p.contractor && <SpecRow label={t.common.mainContractor} value={p.contractor} />}
+              {p.location && <SpecRow label={t.common.location} value={p.location} />}
+              <SpecRow label={t.common.projectType} value={p.type === "Governmental" ? t.common.governmental : t.common.private} />
+              {p.completed && <SpecRow label={t.common.completed} value={p.completed} />}
             </dl>
           </div>
         </div>
@@ -68,8 +87,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
       <section className="py-20 md:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-8">
-          <Reveal className="lg:pr-12">
-            <p className="t-label text-sage-600">Scope of work</p>
+          <Reveal className="lg:pe-12">
+            <p className="t-label text-sage-600">{t.project.scopeOfWork}</p>
             {p.figures.length > 0 && (
               <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-1">
                 {p.figures.map((f) => (
@@ -96,7 +115,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
             )}
             {usedServices.length > 0 && (
               <div className="mt-10">
-                <p className="t-label text-sage-600">Services on this project</p>
+                <p className="t-label text-sage-600">{t.project.servicesOn}</p>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {usedServices.map((s) => (
                     <li key={s.slug}>
@@ -118,11 +137,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           <div className="container-site">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Reveal as="h2" id="photos" className="t-h2 max-w-[12em] text-forest-900">
-                Photos
+                {t.project.photos}
               </Reveal>
               <Reveal delay={100}>
                 <Link href="/gallery" className="inline-flex items-center gap-1.5 font-semibold text-forest-800 hover:text-forest-950">
-                  Full gallery <Icon name="arrow-right" className="h-4 w-4" />
+                  {t.project.fullGallery} <Icon name="arrow-right" className="h-4 w-4" />
                 </Link>
               </Reveal>
             </div>
@@ -137,11 +156,11 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         <div className="container-site">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <Reveal as="h2" id="more" className="t-h2 max-w-[12em] text-forest-900">
-              More projects
+              {t.project.moreProjects}
             </Reveal>
             <Reveal delay={100}>
               <Link href={`/projects/${next.slug}`} className="inline-flex items-center gap-1.5 font-semibold text-forest-800 hover:text-forest-950">
-                Next: {next.short} <Icon name="arrow-right" className="h-4 w-4" />
+                {t.project.next(next.short)} <Icon name="arrow-right" className="h-4 w-4" />
               </Link>
             </Reveal>
           </div>
@@ -155,7 +174,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
         </div>
       </section>
 
-      <Cta />
+      <Cta lang={lang} />
     </>
   );
 }
