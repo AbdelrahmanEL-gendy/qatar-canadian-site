@@ -16,4 +16,10 @@ for (const file of readdirSync(join(src, "app"), { recursive: true, withFileType
   const next = text.replace(/^export const instant = .*;\r?\n/m, "");
   if (next !== text) writeFileSync(path, next);
 }
-console.log("pages: removed src/proxy.ts, swapped src/app/actions.ts, stripped `instant`");
+// The export needs robots and sitemap marked static; with cacheComponents (the real host)
+// that same line is an error, so it is added here and never lives in the source.
+for (const name of ["robots.ts", "sitemap.ts"]) {
+  const path = join(src, "app", name);
+  writeFileSync(path, `export const dynamic = "force-static";\n${readFileSync(path, "utf8")}`);
+}
+console.log("pages: removed src/proxy.ts, swapped src/app/actions.ts, stripped `instant`, marked robots/sitemap static");
