@@ -353,16 +353,19 @@ export function Slider({ children, label }: { children: ReactNode; label: string
   };
 
   return (
-    <div>
+    // Phones and tablets bleed the track to the screen edge so the next card peeks in;
+    // from lg the track sits inside the page container and shows whole cards, so wide screens
+    // get no empty margin on one side and cut-off cards on the other.
+    <div className="lg:mx-auto lg:max-w-[var(--container-site)] lg:px-5">
       <ul
         ref={track}
         onScroll={update}
         aria-label={label}
-        className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [--gutter:max(1.25rem,calc((100%-86.5rem)/2+1.25rem))] [padding-inline:var(--gutter)] [scroll-padding-inline:var(--gutter)]"
+        className="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain [--gutter:max(1.25rem,calc((100%-86.5rem)/2+1.25rem))] [padding-inline:var(--gutter)] [scroll-padding-inline:var(--gutter)] lg:[--gutter:0px]"
       >
         {children}
       </ul>
-      <div className="container-site mt-8 flex gap-2">
+      <div className="container-site mt-8 flex gap-2 lg:max-w-none lg:px-0">
         <SliderButton dir="prev" label={t.common.previous} disabled={edge.start} onClick={() => step(-1)} />
         <SliderButton dir="next" label={t.common.next} disabled={edge.end} onClick={() => step(1)} />
       </div>

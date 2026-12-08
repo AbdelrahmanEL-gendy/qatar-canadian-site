@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
-type Format = "standard" | "compact";
+type Format = "standard" | "compact" | "fraction";
 
 // Western digits in both languages (as Qatari sites use them); Arabic spells the compact unit ("1 مليون").
 const make = (locale: string): Record<Format, Intl.NumberFormat> => ({
   standard: new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }),
   compact: new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }),
+  // Small whole numbers ("1" of "1 مليون م²") count in tenths so the count is visible, then land whole.
+  fraction: new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }),
 });
 const byLang: Record<string, Record<Format, Intl.NumberFormat>> = { en: make("en-US"), ar: make("ar-QA-u-nu-latn") };
 
@@ -51,7 +53,12 @@ export function CountUp({
             const after = parts.filter((p, i) => i > at && !numeric.has(p.type)).map((p) => p.value).join("");
             return { format: (n: number) => (n >= value ? formatters.compact.format(value) : `${before}${num.format(n / unit)}${after}`) };
           })()
-        : formatters.standard;
+        : format === "fraction"
+          ? (() => {
+              const tenths = new Intl.NumberFormat(lang === "ar" ? "ar-QA-u-nu-latn" : "en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+              return { format: (n: number) => (n >= value ? formatters.fraction.format(value) : tenths.format(n)) };
+            })()
+          : formatters.standard;
     el.textContent = fmt.format(0) + suffix;
     let raf = 0;
     const io = new IntersectionObserver(
@@ -62,7 +69,8 @@ export function CountUp({
         const tick = (now: number) => {
           const t = Math.min(1, (now - start) / duration);
           const eased = 1 - Math.pow(2, -10 * t); // ease-out-expo
-          el.textContent = fmt.format(t === 1 ? value : Math.round(value * eased)) + suffix;
+          const v = value * eased;
+          el.textContent = fmt.format(t === 1 ? value : format === "fraction" ? Math.floor(v * 10) / 10 : Math.round(v)) + suffix;
           if (t < 1) raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);

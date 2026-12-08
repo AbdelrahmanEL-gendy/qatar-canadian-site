@@ -934,8 +934,8 @@ export const farms = [
   {
     meta: ["Al Kharsaah", "Transplanting"],
     title: "Mature trees relocated from the solar plant site to Ministry farms",
-    image: "/images/farm-plants.webp",
-    alt: "Transplanted shrub on drip irrigation at Al Kharsaah",
+    image: "/images/farm-kharsaah-planting.webp",
+    alt: "Our team and the client planting a relocated tree at Al Kharsaah, with drip lines laid across the site",
     href: "/projects/al-kharsaah-solar",
   },
 ];

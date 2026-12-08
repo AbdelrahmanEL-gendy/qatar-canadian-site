@@ -893,8 +893,8 @@ export const farms = [
   {
     meta: ["الخرسعة", "نقل الأشجار"],
     title: "نقل أشجار مكتملة النمو من موقع محطة الطاقة الشمسية إلى مزارع الوزارة",
-    image: "/images/farm-plants.webp",
-    alt: "شجيرة منقولة على شبكة ري بالتنقيط في الخرسعة",
+    image: "/images/farm-kharsaah-planting.webp",
+    alt: "فريقنا مع ممثلي العميل يغرسون شجرة منقولة في الخرسعة، وخطوط الري بالتنقيط ممتدة في الموقع",
     href: "/projects/al-kharsaah-solar",
   },
 ];

@@ -55,11 +55,13 @@ export function Hero({ lang }: L) {
 export function Stats({ lang }: L) {
   const t = ui(lang).home;
   const { record } = getContent(lang);
+  // Arabic sets the million in the unit style ("1" + "مليون م²"): "1 مليون" at display size crowds the row.
+  const million = lang === "ar" ? { value: 1, unit: `${t.million} ${t.m2}`, format: "fraction" as const } : { value: 1000000, unit: t.m2, format: "compact" as const };
   const items = [
-    { value: 20, suffix: "+", unit: "" },
-    { value: record.length, suffix: "", unit: "" },
-    { value: 250000, suffix: "", unit: t.m2 },
-    { value: 1000000, suffix: "", unit: t.m2, compact: true },
+    { value: 20, suffix: "+", unit: "", format: "standard" as const },
+    { value: record.length, suffix: "", unit: "", format: "standard" as const },
+    { value: 250000, suffix: "", unit: t.m2, format: "standard" as const },
+    { suffix: "", ...million },
   ].map((s, i) => ({ ...s, label: t.stats[i] }));
   return (
     <section aria-labelledby="stats-title" className="pt-16 pb-14 md:pt-24 md:pb-20">
@@ -67,13 +69,17 @@ export function Stats({ lang }: L) {
         {t.statsTitle}
       </h2>
       <Reveal as="div" className="container-site">
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-0">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-12 xl:grid-cols-4 xl:gap-x-0">
           {items.map((s, i) => (
-            <div key={s.label} className={`flex flex-col-reverse lg:px-8 rule ${i === 0 ? "lg:ps-0" : "lg:border-s"}`}>
-              <dt className="mt-4 max-w-[17rem] text-[0.9375rem] leading-snug text-sage-700">{s.label}</dt>
-              <dd className="flex items-baseline gap-1.5 text-[clamp(2.25rem,1.4rem+3.2vw,4.5rem)] leading-none font-semibold tracking-[-0.03em] text-forest-900 tabular-nums">
-                <CountUp value={s.value} suffix={s.suffix} format={s.compact ? "compact" : "standard"} lang={lang} />
-                {s.unit && <span className="text-[0.42em] font-medium tracking-normal text-forest-700">{s.unit}</span>}
+            // column-reverse keeps <dt> before <dd> in the DOM; justify-end pins the figures to the top so they share a line whatever the label length.
+            <div key={s.label} className={`flex flex-col-reverse justify-end xl:px-8 rule ${i === 0 ? "xl:ps-0" : "xl:border-s"}`}>
+              <dt className="mt-4 max-w-[17rem] text-[0.9375rem] leading-snug text-pretty text-sage-700">{s.label}</dt>
+              <dd className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[clamp(2.25rem,1.2rem+2.9vw,3.75rem)] leading-[1] font-semibold text-forest-900">
+                {/* The figure is a Latin island in Archivo in both languages, so it keeps its display tracking on Arabic pages. */}
+                <span dir="ltr" className="font-[family-name:var(--font-archivo)] tracking-[-0.03em] tabular-nums">
+                  <CountUp value={s.value} suffix={s.suffix} format={s.format} lang={lang} />
+                </span>
+                {s.unit && <span className="text-[0.36em] leading-[1.2] font-medium tracking-normal text-forest-700">{s.unit}</span>}
               </dd>
             </div>
           ))}
@@ -187,14 +193,14 @@ export function ServicesSlider({ lang }: L) {
       <Reveal delay={150} className="mt-12 md:mt-14">
         <Slider label={t.servicesLabel}>
           {services.map((s) => (
-            <li key={s.slug} className="w-[min(85vw,34.125rem)] shrink-0 snap-start">
+            <li key={s.slug} className="w-[min(85vw,34.125rem)] shrink-0 snap-start lg:w-[calc((100%-3rem)/3)]">
               <Link href={`/services/${s.slug}`} className="group block">
                 <div className="relative aspect-[546/326] overflow-hidden rounded-sm bg-sage-200">
                   <Image
                     src={s.image}
                     alt={s.alt}
                     fill
-                    sizes="(min-width: 640px) 546px, 85vw"
+                    sizes="(min-width: 1024px) 440px, (min-width: 640px) 546px, 85vw"
                     className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
                   />
                 </div>
