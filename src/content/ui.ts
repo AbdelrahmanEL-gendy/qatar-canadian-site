@@ -1,7 +1,7 @@
 /*
   Interface and page copy in both languages. Content that describes services and projects lives in
   site.ts / site.ar.ts; this file holds everything the components and pages print around it.
-  Arabic follows ../ar-glossary.md (formal MSA, Western digits, no full stop on headings or buttons).
+  Arabic follows docs/ar-glossary.md (formal MSA, Western digits, no full stop on headings or buttons).
 */
 import type { Locale } from "@/lib/i18n";
 
