@@ -67,7 +67,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <dl className="mt-12 grid gap-8 sm:grid-cols-3">
               {t.facilities.map((f) => (
                 <div key={f.name} className="space-y-4">
-                  <p className="text-xl font-semibold text-forest-900">{f.name}</p>
+                  <p className="text-lg font-semibold text-forest-900">{f.name}</p>
                   <SpecRow label={t.common.facility} value={f.kind} />
                   <SpecRow label={t.common.landArea} value={f.area} />
                   <SpecRow label={t.common.use} value={f.use} />
@@ -88,7 +88,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               {a.boardTitle}
             </Reveal>
             <Reveal as="figure" delay={120} className="mt-12 max-w-[30rem]">
-              <blockquote className="text-xl leading-snug font-medium">
+              <blockquote className="text-2xl leading-snug font-medium tracking-[-0.02em]">
                 {lang === "ar" ? `«${a.quote}»` : `“${a.quote}”`}
               </blockquote>
               <figcaption className="mt-5 text-sm text-sage-300">{a.quoteBy}</figcaption>
@@ -117,7 +117,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             {a.clientsTitle}
           </Reveal>
           <Reveal as="div" delay={120}>
-            <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-sage-200 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            <ul className="mt-12 grid grid-cols-2 gap-px md:mt-16 overflow-hidden rounded-sm bg-sage-200 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {clients.map((c) => (
                 <li key={c.slug} className="grid min-h-32 place-items-center bg-white px-5 py-7">
                   <Image

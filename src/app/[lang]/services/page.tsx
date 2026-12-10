@@ -36,7 +36,7 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
               {s.eachService}
             </Reveal>
           </div>
-          <ul className="mt-14 space-y-6">
+          <ul className="mt-12 space-y-6 md:mt-16">
             {services.map((sv) => (
               <Reveal as="li" key={sv.slug} id={sv.slug} className="scroll-mt-28">
                 <article className="grid gap-6 md:grid-cols-[minmax(0,28rem)_1fr] md:gap-10">
@@ -49,11 +49,11 @@ export default async function ServicesPage({ params }: PageProps<"/[lang]/servic
                         {sv.title}
                       </Link>
                     </h3>
-                    <p className="mt-3 max-w-[56ch] text-[0.9375rem] leading-relaxed text-mist">{sv.summary}</p>
-                    <ul className="mt-6 grid gap-x-8 gap-y-2 text-[0.9375rem] sm:grid-cols-2">
+                    <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-mist">{sv.summary}</p>
+                    <ul className="mt-6 grid gap-x-8 gap-y-2 text-base sm:grid-cols-2">
                       {sv.scope.map((item) => (
                         <li key={item} className="flex gap-3">
-                          <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-[1px] bg-lime" />
+                          <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-xs bg-lime" />
                           {item}
                         </li>
                       ))}

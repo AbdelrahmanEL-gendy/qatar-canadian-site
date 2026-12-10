@@ -23,7 +23,7 @@ export default async function GalleryPage({ params }: PageProps<"/[lang]/gallery
   return (
     <>
       <PageIntro title={t.title} lead={t.lead} />
-      <section className="pb-24 md:pb-[7.5rem]">
+      <section className="pb-20 md:pb-28">
         <div className="container-site">
           <PhotoGallery photos={photos} groups={groups} eager={3} />
         </div>

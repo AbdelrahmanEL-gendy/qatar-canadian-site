@@ -13,7 +13,7 @@ import Link, { useLang, useT } from "./link";
 /* ---------- Header ---------- */
 
 const navLinkClass =
-  "nav-link relative py-2 text-[0.875rem] font-medium text-forest-900 transition-colors hover:text-forest-700 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-forest-900";
+  "nav-link relative py-2 text-sm font-medium text-forest-900 transition-colors hover:text-forest-700 aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-0.5 aria-[current=page]:after:h-px aria-[current=page]:after:bg-forest-900";
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -84,8 +84,8 @@ function NavMenu({ item, pathname }: { item: NavItem & { menu: NonNullable<NavIt
                   aria-current={pathname === localeHref(lang, l.href) ? "page" : undefined}
                   className="block rounded-xs px-4 py-3 transition-colors hover:bg-sage-100 aria-[current=page]:bg-sage-100"
                 >
-                  <span className="block text-[0.9375rem] leading-tight font-semibold text-forest-900">{l.label}</span>
-                  {l.note && <span className="mt-1 block text-[0.8125rem] leading-snug text-sage-700">{l.note}</span>}
+                  <span className="block text-base leading-tight font-semibold text-forest-900">{l.label}</span>
+                  {l.note && <span className="mt-1 block text-sm leading-snug text-sage-700">{l.note}</span>}
                 </Link>
               </li>
             ))}
@@ -96,7 +96,7 @@ function NavMenu({ item, pathname }: { item: NavItem & { menu: NonNullable<NavIt
                 key={l.href}
                 href={l.href}
                 onClick={() => hide(0)}
-                className="inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-forest-800 transition-colors hover:text-forest-950"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest-800 transition-colors hover:text-forest-950"
               >
                 {l.label}
                 <Icon name="arrow-right" className="h-4 w-4" />
@@ -123,7 +123,7 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
       href={switchHref}
       hrefLang={other}
       lang={other}
-      className={`h-11 items-center rounded-xs px-3 text-[0.9375rem] font-semibold text-forest-900 transition-colors hover:bg-sage-100 ${extra}`}
+      className={`h-11 items-center rounded-xs px-3 text-base font-semibold text-forest-900 transition-colors hover:bg-sage-100 ${extra}`}
     >
       {t.common.switchLang}
     </a>
@@ -210,7 +210,7 @@ export function Header({ nav, cta }: { nav: NavItem[]; cta: { label: string; hre
                   <ul id={`m-${item.href.slice(1)}`} hidden={sub !== item.href} className="pb-3">
                     {[...item.menu.links, ...item.menu.footer].map((l) => (
                       <li key={l.href}>
-                        <Link href={l.href} className="block py-2 ps-3 text-[0.9375rem] text-sage-700 hover:text-forest-900">
+                        <Link href={l.href} className="block py-2 ps-3 text-base text-sage-700 hover:text-forest-900">
                           {l.label}
                         </Link>
                       </li>
@@ -441,7 +441,7 @@ export function DotCarousel({ children, count, label }: { children: ReactNode; c
             aria-current={active === i}
             className="group grid h-8 w-8 place-items-center"
           >
-            <span className="block h-2 w-2 rounded-[1px] bg-white/45 transition-all duration-300 group-hover:bg-white/80 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-white" />
+            <span className="block h-2 w-2 rounded-xs bg-white/45 transition-all duration-300 group-hover:bg-white/80 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-white" />
           </button>
         ))}
       </div>
@@ -524,7 +524,7 @@ export function EnquiryForm({ enquiryTypes }: { enquiryTypes: { value: string; l
             {errors.form ? msg(errors.form) : f.fixFields}
           </p>
         )}
-        <p className="mt-4 text-[0.8125rem] leading-snug text-sage-700">
+        <p className="mt-4 text-sm leading-snug text-sage-700">
           {f.consent}{" "}
           <Link href="/privacy" className="font-semibold text-forest-900 underline underline-offset-4">
             {t.common.privacy}

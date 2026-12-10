@@ -49,7 +49,7 @@ export function Statement({ label, children, action }: { label: string; children
           {label}
         </Reveal>
         <Reveal delay={120}>
-          <p className="max-w-[24em] text-[clamp(1.625rem,1.2rem+1.6vw,2.5rem)] leading-[1.15] font-semibold tracking-[-0.02em] text-forest-900">
+          <p className="t-h4 max-w-[24em] text-forest-900">
             {children}
           </p>
           {action && <div className="mt-10">{action}</div>}

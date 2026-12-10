@@ -37,7 +37,7 @@ export function Hero({ lang }: L) {
         <h1 className="t-display intro max-w-[11.5em]" style={{ ["--intro-delay" as string]: "150ms" }}>
           {t.home.heroTitle}
         </h1>
-        <p className="intro mt-6 max-w-[36rem] text-[1.0625rem] leading-snug text-white/90 md:mt-7 md:text-lg" style={{ ["--intro-delay" as string]: "380ms" }}>
+        <p className="intro mt-6 max-w-[36rem] text-base leading-snug text-white/90 md:mt-7 md:text-lg" style={{ ["--intro-delay" as string]: "380ms" }}>
           {t.home.heroLead}
         </p>
         <div className="intro mt-8 flex flex-wrap gap-3 md:mt-10" style={{ ["--intro-delay" as string]: "520ms" }}>
@@ -64,7 +64,7 @@ export function Stats({ lang }: L) {
     { suffix: "", ...million },
   ].map((s, i) => ({ ...s, label: t.stats[i] }));
   return (
-    <section aria-labelledby="stats-title" className="pt-16 pb-14 md:pt-24 md:pb-20">
+    <section aria-labelledby="stats-title" className="py-16 md:py-20">
       <h2 id="stats-title" className="sr-only">
         {t.statsTitle}
       </h2>
@@ -73,10 +73,10 @@ export function Stats({ lang }: L) {
           {items.map((s, i) => (
             // column-reverse keeps <dt> before <dd> in the DOM; justify-end pins the figures to the top so they share a line whatever the label length.
             <div key={s.label} className={`flex flex-col-reverse justify-end xl:px-8 rule ${i === 0 ? "xl:ps-0" : "xl:border-s"}`}>
-              <dt className="mt-4 max-w-[17rem] text-[0.9375rem] leading-snug text-pretty text-sage-700">{s.label}</dt>
-              <dd className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[clamp(2.25rem,1.2rem+2.9vw,3.75rem)] leading-[1] font-semibold text-forest-900">
+              <dt className="mt-4 max-w-[17rem] text-base leading-snug text-pretty text-sage-700">{s.label}</dt>
+              <dd className="flex flex-wrap items-baseline gap-x-2 gap-y-1 t-stat text-forest-900">
                 {/* The figure is a Latin island in Archivo in both languages, so it keeps its display tracking on Arabic pages. */}
-                <span dir="ltr" className="font-[family-name:var(--font-archivo)] tracking-[-0.03em] tabular-nums">
+                <span dir="ltr" className="font-[family-name:var(--font-archivo)] tracking-[-0.02em]">
                   <CountUp value={s.value} suffix={s.suffix} format={s.format} lang={lang} />
                 </span>
                 {s.unit && <span className="text-[0.36em] leading-[1.2] font-medium tracking-normal text-forest-700">{s.unit}</span>}
@@ -94,7 +94,7 @@ export function ClientStrip({ lang }: L) {
   const { clients } = getContent(lang);
   const n = clients.length;
   return (
-    <section aria-labelledby="clients-title" className="rule overflow-hidden border-y py-14 md:py-[4.5rem]">
+    <section aria-labelledby="clients-title" className="rule overflow-hidden border-y py-16 md:py-20">
       <div className="container-site">
         <h2 id="clients-title" className="t-label text-sage-600">
           {ui(lang).home.clientsTitle}
@@ -130,7 +130,7 @@ export function Team({ lang }: L) {
   const t = ui(lang).home;
   const { team, departments } = getContent(lang);
   return (
-    <section className="py-24 md:py-[7.5rem]" aria-labelledby="team">
+    <section className="py-20 md:py-28" aria-labelledby="team">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-20">
           <div>
@@ -142,20 +142,20 @@ export function Team({ lang }: L) {
             </Reveal>
           </div>
           <Reveal delay={160} className="max-w-[30rem]">
-            <p className="text-[1.0625rem] leading-relaxed text-sage-700">{t.teamText}</p>
+            <p className="text-lg leading-relaxed text-sage-700">{t.teamText}</p>
             <Button href="/about" variant="dark" className="mt-8">
               {t.aboutCompany}
             </Button>
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-20 lg:grid-cols-4 lg:gap-8">
+        <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 md:mt-16 lg:grid-cols-4 lg:gap-8">
           {team.map((m, i) => (
             <Reveal as="li" key={m.photo} delay={i * 90} className="flex flex-col items-center text-center">
               <div className="relative aspect-square w-full max-w-[13.5rem] rounded-full bg-sage-200 p-[3px] ring-1 ring-forest-900/10">
                 <Image src={m.photo} alt={`${m.title} ${m.name}`} width={328} height={328} sizes="216px" className="h-full w-full rounded-full object-cover" />
               </div>
-              <p className="mt-6 text-[1.0625rem] leading-snug font-semibold text-forest-900">
+              <p className="mt-6 text-lg leading-snug font-semibold text-forest-900">
                 <span className="font-normal text-sage-600">{m.title} </span>
                 {m.name}
               </p>
@@ -181,7 +181,7 @@ export function ServicesSlider({ lang }: L) {
   const t = ui(lang).home;
   const { services } = getContent(lang);
   return (
-    <section className="pt-8 pb-28 md:pt-[7.5rem] md:pb-[12.5rem]">
+    <section className="pb-20 md:pb-28">
       <div className="container-site flex flex-wrap items-end justify-between gap-6">
         <Reveal as="h2" className="t-h2 text-forest-900">
           {t.servicesTitle}
@@ -190,7 +190,7 @@ export function ServicesSlider({ lang }: L) {
           <Button href="/services">{t.seeAll}</Button>
         </Reveal>
       </div>
-      <Reveal delay={150} className="mt-12 md:mt-14">
+      <Reveal delay={150} className="mt-12 md:mt-16">
         <Slider label={t.servicesLabel}>
           {services.map((s) => (
             <li key={s.slug} className="w-[min(85vw,34.125rem)] shrink-0 snap-start lg:w-[calc((100%-3rem)/3)]">
@@ -220,7 +220,7 @@ export function Why({ lang }: L) {
   const t = ui(lang).home;
   const { whyRows } = getContent(lang);
   return (
-    <section className="on-dark bg-forest-950 py-20 text-white">
+    <section className="on-dark bg-forest-950 py-20 text-white md:py-28">
       <div className="container-site">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-8">
           <div className="flex flex-col justify-between gap-12">
@@ -228,8 +228,8 @@ export function Why({ lang }: L) {
               {t.whyTitle}
             </Reveal>
             <Reveal delay={150} className="max-w-[35rem]">
-              <p className="text-[0.9375rem] leading-relaxed text-mist">{t.whyP1}</p>
-              <p className="mt-4 text-[0.9375rem] leading-relaxed text-mist">{t.whyP2}</p>
+              <p className="text-base leading-relaxed text-mist">{t.whyP1}</p>
+              <p className="mt-4 text-base leading-relaxed text-mist">{t.whyP2}</p>
               <Button href="/about" className="mt-9">
                 {t.aboutCompany}
               </Button>
@@ -254,7 +254,7 @@ export function Why({ lang }: L) {
               </div>
               <div>
                 <Icon name={row.icon} className="h-7 w-7 text-lime" />
-                <p className="mt-6 max-w-[34rem] text-[0.9375rem] leading-relaxed text-mist md:mt-10">{row.text}</p>
+                <p className="mt-6 max-w-[34rem] text-base leading-relaxed text-mist md:mt-10">{row.text}</p>
               </div>
             </Reveal>
           ))}
@@ -269,19 +269,19 @@ export function Projects({ lang }: L) {
   const t = ui(lang).home;
   const { featuredProjects } = getContent(lang);
   return (
-    <section className="py-24 md:py-[7.5rem]">
+    <section className="py-20 md:py-28">
       <div className="container-site">
         <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
           {t.projectsTitle}
         </Reveal>
-        <ul className="mx-auto mt-14 max-w-[70.5rem] space-y-8 md:mt-16 md:space-y-14">
+        <ul className="mx-auto mt-12 max-w-[70.5rem] space-y-8 md:mt-16 md:space-y-14">
           {featuredProjects.map((p) => (
             <Reveal as="li" key={p.slug}>
               <ProjectCard p={p} lang={lang} />
             </Reveal>
           ))}
         </ul>
-        <div className="mt-14 flex justify-center md:mt-16">
+        <div className="mt-12 flex justify-center md:mt-16">
           <Button href="/projects">{t.exploreProjects}</Button>
         </div>
       </div>
@@ -335,7 +335,7 @@ export function Faq({ lang }: L) {
   const t = ui(lang).home;
   const { faqs } = getContent(lang);
   return (
-    <section className="py-24 md:py-[7.5rem]">
+    <section className="py-20 md:py-28">
       <div className="container-site">
         <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
           {t.faqTitle}
@@ -349,7 +349,7 @@ export function Faq({ lang }: L) {
                   <Icon name="plus" className="h-4 w-4" />
                 </span>
               </summary>
-              <p className="max-w-[68ch] px-6 pb-6 text-[0.9375rem] leading-relaxed text-sage-700">{f.a}</p>
+              <p className="max-w-[68ch] px-6 pb-6 text-base leading-relaxed text-sage-700">{f.a}</p>
             </details>
           ))}
         </Reveal>
@@ -363,19 +363,19 @@ export function Farms({ lang }: L) {
   const t = ui(lang).home;
   const { farms } = getContent(lang);
   return (
-    <section className="pb-24 md:pt-[7.5rem] md:pb-[7.5rem]">
+    <section className="pb-20 md:pb-28">
       <div className="container-site">
         <Reveal as="h2" className="t-h2 mx-auto max-w-[10em] text-center text-forest-900">
           {t.farmsTitle}
         </Reveal>
-        <ul className="mt-14 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-3">
+        <ul className="mt-12 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-3">
           {farms.map((f, i) => (
             <Reveal as="li" key={f.title} delay={i * 100}>
               <Link href={f.href} className="group block">
                 <div className="relative aspect-[432/280] overflow-hidden rounded-sm bg-sage-200">
                   <Image src={f.image} alt={f.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]" />
                 </div>
-                <p className="mt-4 flex items-center gap-2 text-[0.8125rem] text-sage-700">
+                <p className="mt-4 flex items-center gap-2 text-sm text-sage-700">
                   {f.meta[0]}
                   <span aria-hidden="true" className="h-1 w-1 rounded-full bg-sage-600" />
                   {f.meta[1]}
@@ -385,7 +385,7 @@ export function Farms({ lang }: L) {
             </Reveal>
           ))}
         </ul>
-        <div className="mt-14 flex justify-center md:mt-16">
+        <div className="mt-12 flex justify-center md:mt-16">
           <Button href="/supply">{t.farmsSupply}</Button>
         </div>
       </div>
@@ -398,7 +398,7 @@ export function Cta({ lang }: L) {
   const t = ui(lang).home;
   const { enquiryTypes } = getContent(lang);
   return (
-    <section id="enquire" className="relative isolate overflow-hidden pt-24 pb-16 md:pt-[7.5rem] md:pb-[6.5rem]">
+    <section id="enquire" className="relative isolate overflow-hidden py-20 md:py-28">
       <Image src="/images/cta-bg.webp" alt="" fill sizes="100vw" className="-z-20 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_33_23/0.1)_0%,rgb(11_33_23/0.85)_100%)]" />
       <div className="container-site">

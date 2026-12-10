@@ -94,7 +94,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
               {s.facts.map((f) => (
                 <div key={f.label} className="rule flex flex-col-reverse border-t pt-4">
                   <dt className="mt-2 text-sm leading-snug text-sage-700">{f.label}</dt>
-                  <dd className="text-[clamp(1.75rem,1.4rem+1vw,2.375rem)] leading-none font-semibold tracking-[-0.02em] text-forest-900">{f.value}</dd>
+                  <dd className="t-h4 text-forest-900">{f.value}</dd>
                 </div>
               ))}
             </dl>
@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           <Reveal delay={120} className="max-w-[44rem]">
             <p className="t-h5 font-medium text-forest-900">{s.intro[0]}</p>
             {s.intro.slice(1).map((para) => (
-              <p key={para} className="mt-6 text-[1.0625rem] leading-relaxed text-sage-700">
+              <p key={para} className="mt-6 text-lg leading-relaxed text-sage-700">
                 {para}
               </p>
             ))}
@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                 <h3 className="t-label text-lime">{g.title}</h3>
                 <ol className="mt-6">
                   {g.items.map((item, i) => (
-                    <li key={item} className="rule-dark flex items-baseline gap-5 border-b py-4 text-[1.0625rem]">
+                    <li key={item} className="rule-dark flex items-baseline gap-5 border-b py-4 text-lg">
                       <span className="w-7 shrink-0 font-mono text-sm text-sage-300 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                       {item}
                     </li>
@@ -139,7 +139,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
             <Reveal as="h2" id="photos" className="t-h2 max-w-[12em] text-forest-900">
               {t.service.onSite}
             </Reveal>
-            <Reveal delay={120} className="mt-12">
+            <Reveal delay={120} className="mt-12 md:mt-16">
               <PhotoGallery photos={photos} groups={related.map((p) => ({ slug: p.slug, name: p.short }))} showFilters={false} />
             </Reveal>
           </div>
@@ -159,7 +159,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                 </Button>
               </Reveal>
             </div>
-            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-12 grid gap-4 md:mt-16 sm:grid-cols-2 lg:grid-cols-3">
               {related.slice(0, 6).map((p, i) => (
                 <Reveal as="li" key={p.slug} delay={i * 80}>
                   <ProjectTile p={p} />

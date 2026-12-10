@@ -67,7 +67,7 @@ export default async function SupplyPage({ params }: PageProps<"/[lang]/supply">
                 <span className="font-mono text-sm text-sage-300 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="text-2xl font-semibold tracking-[-0.02em]">{p.t}</h3>
-                  <p className="mt-2 max-w-[52ch] text-[0.9375rem] leading-relaxed text-mist">{p.d}</p>
+                  <p className="mt-2 max-w-[52ch] text-base leading-relaxed text-mist">{p.d}</p>
                 </div>
               </Reveal>
             ))}
@@ -80,11 +80,11 @@ export default async function SupplyPage({ params }: PageProps<"/[lang]/supply">
             <Reveal as="h2" id="export" className="t-h2 max-w-[10em] text-forest-900">
               {s.exportTitle}
             </Reveal>
-            <Reveal delay={120} className="max-w-[30rem] text-[1.0625rem] leading-relaxed text-sage-700">
+            <Reveal delay={120} className="max-w-[30rem] text-lg leading-relaxed text-sage-700">
               {s.exportText}
             </Reveal>
           </div>
-          <Reveal delay={160} className="mt-12">
+          <Reveal delay={160} className="mt-12 md:mt-16">
             <PhotoGallery photos={photos} groups={[{ slug: "tree-export", name: s.exportGroup }]} showFilters={false} showProjectLinks={false} />
           </Reveal>
         </div>

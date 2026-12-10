@@ -116,7 +116,7 @@ export function PhotoGallery({
                 <Icon name="expand" className="h-4 w-4 shrink-0" />
               </span>
               {p.kind === "render" && (
-                <span className="absolute top-3 start-3 rounded-xs bg-white/90 px-2 py-1 font-mono text-[0.6875rem] tracking-wide text-forest-900 uppercase">
+                <span className="absolute top-3 start-3 rounded-xs bg-white/90 px-2 py-1 font-mono text-xs tracking-wide text-forest-900 uppercase">
                   {t.render}
                 </span>
               )}
@@ -166,7 +166,7 @@ export function PhotoGallery({
               )}
             </div>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 px-5 pt-4 pb-6 md:px-8 md:pb-8">
-              <p className="max-w-[60ch] text-[0.9375rem] text-white/90">
+              <p className="max-w-[60ch] text-base text-white/90">
                 {current.alt}
                 {current.kind === "render" && <span className="ms-2 text-sage-300">{t.renderNote}</span>}
               </p>

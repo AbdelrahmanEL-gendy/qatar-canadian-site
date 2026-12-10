@@ -19,7 +19,7 @@ export function Footer({ lang }: { lang: string }) {
   ];
 
   return (
-    <footer className="on-dark bg-forest-950 pt-[7.5rem] pb-8 text-white">
+    <footer className="on-dark bg-forest-950 pt-20 pb-8 md:pt-28 text-white">
       <div className="container-site">
         <div className="grid gap-16 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-8">
           <div>
@@ -28,7 +28,7 @@ export function Footer({ lang }: { lang: string }) {
             </Link>
             <p className="t-label mt-10 text-sage-300">{t.talkToTeam}</p>
             <div className="mt-4 flex flex-wrap items-center gap-2 rounded-sm bg-forest-800 p-1.5 ps-5">
-              <a href={company.phoneHref} className="flex flex-1 items-center gap-3 py-2.5 text-[0.9375rem] font-medium text-white transition-colors hover:text-lime">
+              <a href={company.phoneHref} className="flex flex-1 items-center gap-3 py-2.5 text-base font-medium text-white transition-colors hover:text-lime">
                 <Icon name="phone" className="h-4 w-4 text-lime" />
                 <span dir="ltr" className="whitespace-nowrap tabular-nums">
                   {company.phone}
@@ -47,7 +47,7 @@ export function Footer({ lang }: { lang: string }) {
                 <ul className="mt-5 space-y-3">
                   {col.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="text-[1.0625rem] text-white transition-colors hover:text-lime">
+                      <Link href={l.href} className="text-base text-white transition-colors hover:text-lime">
                         {l.label}
                       </Link>
                     </li>
@@ -57,7 +57,7 @@ export function Footer({ lang }: { lang: string }) {
             ))}
             <div>
               <h2 className="t-label text-sage-300">{t.headOffice}</h2>
-              <address className="mt-5 space-y-3 text-[1.0625rem] not-italic">
+              <address className="mt-5 space-y-3 text-base not-italic">
                 <p>{company.city}</p>
                 <p>
                   <a href={company.phoneHref} dir="ltr" className="tabular-nums transition-colors hover:text-lime">

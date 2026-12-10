@@ -17,7 +17,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const t = ui(lang);
   const c = t.contact;
   return (
-    <section className="pt-[9.5rem] pb-24 md:pt-[11.5rem] md:pb-[7.5rem]">
+    <section className="pt-[9.5rem] pb-20 md:pt-[11.5rem] md:pb-28">
       <div className="container-site">
         <h1 className="t-h2 intro mx-auto max-w-[11em] text-center text-forest-900" style={{ ["--intro-delay" as string]: "150ms" }}>
           {c.title}
@@ -26,11 +26,11 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           {c.lead}
         </p>
 
-        <Reveal delay={200} className="mx-auto mt-14 grid max-w-[70.5rem] gap-10 rounded-sm bg-white p-6 md:mt-16 md:p-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
+        <Reveal delay={200} className="mx-auto mt-12 grid max-w-[70.5rem] gap-10 rounded-sm bg-white p-6 md:mt-16 md:p-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-16">
           <div className="flex flex-col gap-8">
             <div>
               <p className="t-label text-sage-600">{c.callUs}</p>
-              <a href={company.phoneHref} className="mt-2 inline-flex items-center gap-2 text-xl font-semibold text-forest-900 tabular-nums hover:text-forest-700">
+              <a href={company.phoneHref} className="mt-2 inline-flex items-center gap-2 text-2xl font-semibold text-forest-900 tabular-nums hover:text-forest-700">
                 <Icon name="phone" className="h-5 w-5" />
                 <span dir="ltr">{company.phone}</span>
               </a>

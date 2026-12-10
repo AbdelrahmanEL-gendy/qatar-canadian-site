@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(crumbs)} />
-      <section className="pt-[9.5rem] pb-14 md:pt-[11.5rem] md:pb-20">
+      <section className="pt-[9.5rem] pb-14 md:pt-[11.5rem] md:pb-16">
         <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-8">
           <div>
             <Link href="/projects" className="intro inline-flex items-center gap-2 text-sm font-semibold text-sage-700 transition-colors hover:text-forest-900">
@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 {p.figures.map((f) => (
                   <div key={f.label} className="rule flex flex-col-reverse border-t pt-4">
                     <dt className="mt-2 text-sm leading-snug text-sage-700">{f.label}</dt>
-                    <dd className="text-[clamp(1.75rem,1.4rem+1vw,2.375rem)] leading-none font-semibold tracking-[-0.02em] text-forest-900">{f.value}</dd>
+                    <dd className="t-h4 text-forest-900">{f.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -102,7 +102,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </Reveal>
           <Reveal delay={120} className="max-w-[44rem]">
             <p className="t-h5 font-medium text-forest-900">{p.scope}.</p>
-            <p className="mt-6 text-[1.0625rem] leading-relaxed text-sage-700">{p.description}</p>
+            <p className="mt-6 text-lg leading-relaxed text-sage-700">{p.description}</p>
             {p.works.length > 0 && (
               <ul className="mt-10">
                 {p.works.map((w, k) => (
@@ -145,7 +145,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
                 </Link>
               </Reveal>
             </div>
-            <Reveal delay={120} className="mt-12">
+            <Reveal delay={120} className="mt-12 md:mt-16">
               <PhotoGallery photos={photos} groups={[{ slug: p.slug, name: p.short }]} showFilters={false} showProjectLinks={false} />
             </Reveal>
           </div>
@@ -164,7 +164,7 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
               </Link>
             </Reveal>
           </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-4 md:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((o, k) => (
               <Reveal as="li" key={o.slug} delay={k * 80}>
                 <ProjectTile p={o} />

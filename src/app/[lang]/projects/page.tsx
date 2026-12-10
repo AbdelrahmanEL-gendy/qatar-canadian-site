@@ -36,7 +36,7 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
           </dl>
         }
       />
-      <section className="pb-24 md:pb-[7.5rem]">
+      <section className="pb-20 md:pb-28">
         <ul className="container-site space-y-8 md:space-y-14">
           {featuredProjects.map((p, i) => (
             <Reveal as="li" key={p.slug} className="mx-auto max-w-[70.5rem]">
@@ -45,12 +45,12 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
           ))}
         </ul>
       </section>
-      <section className="pb-24 md:pb-[7.5rem]" aria-labelledby="more-projects">
+      <section className="pb-20 md:pb-28" aria-labelledby="more-projects">
         <div className="container-site">
           <Reveal as="h2" id="more-projects" className="t-h2 max-w-[12em] text-forest-900">
             {t.more}
           </Reveal>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-4 md:mt-16 sm:grid-cols-2 lg:grid-cols-3">
             {moreProjects.map((p, i) => (
               <Reveal as="li" key={p.slug} delay={(i % 3) * 80}>
                 <ProjectTile p={p} />
@@ -59,12 +59,12 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
           </ul>
         </div>
       </section>
-      <section className="pb-24 md:pb-[7.5rem]" aria-labelledby="record">
+      <section className="pb-20 md:pb-28" aria-labelledby="record">
         <div className="container-site">
           <Reveal as="h2" id="record" className="t-h2 max-w-[10em] text-forest-900">
             {t.record}
           </Reveal>
-          <Reveal delay={120} className="mt-10 md:mt-12">
+          <Reveal delay={120} className="mt-12 md:mt-16">
             <RecordTable rows={record} />
           </Reveal>
         </div>

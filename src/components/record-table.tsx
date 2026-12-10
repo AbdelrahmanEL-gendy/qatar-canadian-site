@@ -37,7 +37,7 @@ export function RecordTable({ rows }: { rows: RecordRow[] }) {
       </div>
 
       <div className="mt-6 overflow-x-auto rounded-sm bg-white">
-        <table className="w-full min-w-[52rem] border-collapse text-start text-[0.9375rem]">
+        <table className="w-full min-w-[52rem] border-collapse text-start text-base">
           <caption className="sr-only">{p.caption}</caption>
           <thead>
             <tr className="rule border-b">
