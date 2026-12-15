@@ -324,7 +324,7 @@ const en = {
   },
   legal: {
     updated: "Last updated",
-    updatedDate: "8 December 2026",
+    updatedDate: "15 December 2026",
     contents: "On this page",
   },
 };
@@ -650,7 +650,7 @@ const ar: Dict = {
   },
   legal: {
     updated: "آخر تحديث",
-    updatedDate: "8 ديسمبر 2026",
+    updatedDate: "15 ديسمبر 2026",
     contents: "محتويات الصفحة",
   },
 };

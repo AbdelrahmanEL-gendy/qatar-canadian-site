@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
@@ -30,6 +31,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
   preload: false,
 });
+
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -82,6 +85,8 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
         <main id="main">{children}</main>
         <Footer lang={lang} />
       </body>
+      {/* GA4 runs on the real domain only, never on the GitHub Pages preview. */}
+      {GA_ID && !process.env.NEXT_PUBLIC_STATIC_PREVIEW && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }

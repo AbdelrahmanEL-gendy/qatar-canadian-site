@@ -6,17 +6,17 @@ const pagesBase = process.env.PAGES_BASE_PATH;
 const staticPreview = pagesBase !== undefined;
 
 // Security headers for the real host (a static export cannot send headers; GitHub Pages sets its own).
-// The site loads nothing from other origins (fonts are self-hosted, no analytics or embeds),
-// so everything is locked to 'self'. Next's inline bootstrap scripts need 'unsafe-inline';
+// Fonts are self-hosted and there are no embeds; the only other origin is Google Analytics 4
+// (gtag.js from googletagmanager.com, hits to google-analytics.com), allowed below. Next's inline bootstrap scripts need 'unsafe-inline';
 // dev also needs 'unsafe-eval' for fast refresh.
 const isDev = process.env.NODE_ENV === "development";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
+  "img-src 'self' blob: data: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "media-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

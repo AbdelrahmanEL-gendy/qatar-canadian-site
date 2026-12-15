@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { sendGAEvent } from "@next/third-parties/google";
 import { useActionState, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Icon, Logo, RollLabel } from "./ui";
 import { submitEnquiry } from "@/app/actions";
@@ -461,6 +462,10 @@ export function EnquiryForm({ enquiryTypes }: { enquiryTypes: { value: string; l
   const f = t.form;
   const [state, formAction, pending] = useActionState(submitEnquiry, { status: "idle" } as EnquiryState);
   const errors = state.status === "error" ? state.errors : {};
+  // Count each delivered enquiry as a GA4 lead (no form contents are sent).
+  useEffect(() => {
+    if (state.status === "sent") sendGAEvent("event", "generate_lead", { form: "enquiry", language: lang });
+  }, [state.status, lang]);
   const msg = (key?: string) => (key ? (f.errors as Record<string, string>)[key] ?? key : undefined);
   const phoneLink = (
     <a className="font-semibold text-forest-900 underline underline-offset-4" href={PHONE_HREF} dir="ltr">

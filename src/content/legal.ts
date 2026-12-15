@@ -1,6 +1,7 @@
 /*
   Privacy policy and terms of use, written from what this website actually does (Dec 2026):
-  one enquiry form, no accounts, no cookies, no analytics or advertising tags, fonts self-hosted.
+  one enquiry form, no accounts, Google Analytics 4 (no consent banner, by the owner's choice),
+  no advertising tags, fonts self-hosted.
   Revisit both texts when that changes (email delivery, analytics, a new host) and have the
   company's legal adviser review them before launch on the company domain.
 */
@@ -37,8 +38,8 @@ const privacyEn: LegalDoc = {
       id: "cookies",
       h: "Cookies and tracking",
       p: [
-        "This website does not set cookies and does not use analytics, advertising or social media tracking tools. Our fonts are served from our own website, so loading a page does not send your data to a font provider.",
-        "If we add such tools in the future, we will update this policy first and ask for your consent where the law requires it.",
+        "We use Google Analytics to understand how visitors find and use this website, for example which pages are read most and whether people reach us through search. It sets cookies (named _ga and _ga_ followed by an ID) that last up to two years, and it records pages viewed, approximate location, device and browser type, and whether an enquiry was sent. It does not receive what you write in the enquiry form. Google processes this data for us under its data processing terms and may store it on servers outside Qatar.",
+        "We do not use advertising or social media tracking tools, and our fonts are served from our own website. You can refuse or delete cookies in your browser settings, or install Google’s opt-out add-on at tools.google.com/dlpage/gaoptout. The website works the same without them.",
       ],
     },
     {
@@ -59,7 +60,7 @@ const privacyEn: LegalDoc = {
         "Your enquiry is read by the Qatar Canadian team members who need it to answer you. We share personal data with others only where necessary:",
       ],
       list: [
-        "service providers that host this website, screen enquiries for spam or deliver our email, who may only use it to provide that service to us;",
+        "service providers that host this website, measure its use (Google Analytics), screen enquiries for spam or deliver our email, who may only use it to provide that service to us;",
         "government authorities or courts, when the law requires us to.",
       ],
       after: [
@@ -141,8 +142,8 @@ const privacyAr: LegalDoc = {
       id: "cookies",
       h: "ملفات تعريف الارتباط وأدوات التتبع",
       p: [
-        "لا يستخدم هذا الموقع ملفات تعريف الارتباط (الكوكيز)، ولا أدوات التحليلات أو الإعلانات أو التتبع عبر وسائل التواصل الاجتماعي. وتُحمَّل الخطوط من موقعنا نفسه، فلا يؤدي فتح أي صفحة إلى إرسال بياناتك إلى مزود خطوط.",
-        "وإذا أضفنا مثل هذه الأدوات مستقبلًا، فسنحدّث هذه السياسة أولًا ونطلب موافقتك حيث يشترط القانون ذلك.",
+        "نستخدم خدمة Google Analytics لفهم كيف يصل الزوار إلى هذا الموقع وكيف يستخدمونه، مثل الصفحات الأكثر قراءة وما إذا كان الزائر قد وصل إلينا عبر محركات البحث. وتضع هذه الخدمة ملفات تعريف ارتباط (باسم ‎_ga و‎_ga_ متبوعًا بمعرّف) تبقى حتى سنتين، وتسجّل الصفحات التي تمت زيارتها والموقع التقريبي ونوع الجهاز والمتصفح، وما إذا أُرسل طلب. ولا تتلقى ما تكتبه في نموذج الطلب. وتعالج Google هذه البيانات لصالحنا وفق شروط معالجة البيانات الخاصة بها، وقد تحفظها على خوادم خارج قطر.",
+        "لا نستخدم أدوات الإعلانات أو التتبع عبر وسائل التواصل الاجتماعي، وتُحمَّل الخطوط من موقعنا نفسه. ويمكنك رفض ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك، أو تثبيت إضافة إلغاء الاشتراك من Google على tools.google.com/dlpage/gaoptout، ويعمل الموقع بالطريقة نفسها من دونها.",
       ],
     },
     {
@@ -161,7 +162,7 @@ const privacyAr: LegalDoc = {
       h: "الجهات التي نشارك البيانات معها",
       p: ["يطّلع على طلبك أعضاء فريق القطرية الكندية الذين يحتاجون إليه للرد عليك. ولا نشارك البيانات الشخصية مع غيرهم إلا عند الضرورة:"],
       list: [
-        "مزودو الخدمات الذين يستضيفون هذا الموقع أو يفحصون الطلبات لاستبعاد الرسائل المزعجة أو يتولون إيصال بريدنا الإلكتروني، ولا يجوز لهم استخدامها إلا لتقديم تلك الخدمة لنا؛",
+        "مزودو الخدمات الذين يستضيفون هذا الموقع أو يقيسون استخدامه (Google Analytics) أو يفحصون الطلبات لاستبعاد الرسائل المزعجة أو يتولون إيصال بريدنا الإلكتروني، ولا يجوز لهم استخدامها إلا لتقديم تلك الخدمة لنا؛",
         "الجهات الحكومية أو المحاكم، عندما يُلزمنا القانون بذلك.",
       ],
       after: [
