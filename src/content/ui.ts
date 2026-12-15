@@ -135,6 +135,7 @@ const en = {
       message: "Tell us a little about the site and scope.",
       tooLong: "This is longer than we can accept. Please shorten it.",
       rate: "Too many requests from this connection. Please wait a minute and try again, or call us.",
+      send: "We could not send your enquiry just now. Please try again in a minute, or call us.",
     },
   },
   home: {
@@ -460,6 +461,7 @@ const ar: Dict = {
       message: "أخبرنا باختصار عن الموقع ونطاق العمل.",
       tooLong: "النص أطول من الحد المسموح. اختصره من فضلك.",
       rate: "وصلتنا طلبات كثيرة من هذا الاتصال. انتظر دقيقة ثم أعد المحاولة، أو اتصل بنا.",
+      send: "تعذّر إرسال طلبك الآن. أعد المحاولة بعد دقيقة، أو اتصل بنا.",
     },
   },
   home: {
