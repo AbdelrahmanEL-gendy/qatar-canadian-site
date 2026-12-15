@@ -14,12 +14,12 @@ import type { EnquiryValues } from "./enquiry";
  *   RESEND_API_KEY     required in production; without it development pretends it sent and
  *                      production reports a delivery error, so no enquiry is silently lost
  *   ENQUIRY_TO         optional comma-separated inboxes (default company.emails: sales@ and info@)
- *   ENQUIRY_FROM       default "Qatar Canadian website <website@qatarcanadian.com>" (domain verified in Resend)
+ *   ENQUIRY_FROM       default "Qatar Canadian website <website@send.qatarcanadian.com>" (domain verified in Resend)
  *   ANTHROPIC_API_KEY  optional; without it every enquiry is treated as a lead
  */
 
 const TO = (process.env.ENQUIRY_TO?.split(",") ?? company.emails).map((s) => s.trim()).filter(Boolean);
-const FROM = process.env.ENQUIRY_FROM || "Qatar Canadian website <website@qatarcanadian.com>";
+const FROM = process.env.ENQUIRY_FROM || "Qatar Canadian website <website@send.qatarcanadian.com>";
 
 export type Verdict = "lead" | "sales_pitch" | "spam";
 
