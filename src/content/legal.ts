@@ -60,7 +60,7 @@ const privacyEn: LegalDoc = {
         "Your enquiry is read by the Qatar Canadian team members who need it to answer you. We share personal data with others only where necessary:",
       ],
       list: [
-        "service providers that host this website, measure its use (Google Analytics), screen enquiries for spam or deliver our email, who may only use it to provide that service to us;",
+        "service providers that host this website, measure its use (Google Analytics) or deliver our email, who may only use it to provide that service to us;",
         "government authorities or courts, when the law requires us to.",
       ],
       after: [
@@ -162,7 +162,7 @@ const privacyAr: LegalDoc = {
       h: "الجهات التي نشارك البيانات معها",
       p: ["يطّلع على طلبك أعضاء فريق القطرية الكندية الذين يحتاجون إليه للرد عليك. ولا نشارك البيانات الشخصية مع غيرهم إلا عند الضرورة:"],
       list: [
-        "مزودو الخدمات الذين يستضيفون هذا الموقع أو يقيسون استخدامه (Google Analytics) أو يفحصون الطلبات لاستبعاد الرسائل المزعجة أو يتولون إيصال بريدنا الإلكتروني، ولا يجوز لهم استخدامها إلا لتقديم تلك الخدمة لنا؛",
+        "مزودو الخدمات الذين يستضيفون هذا الموقع أو يقيسون استخدامه (Google Analytics) أو يتولون إيصال بريدنا الإلكتروني، ولا يجوز لهم استخدامها إلا لتقديم تلك الخدمة لنا؛",
         "الجهات الحكومية أو المحاكم، عندما يُلزمنا القانون بذلك.",
       ],
       after: [
