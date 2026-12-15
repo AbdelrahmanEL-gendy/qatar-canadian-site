@@ -16,6 +16,8 @@ export const company = {
   city: "الدوحة، قطر",
   phone: "+974 5569 9002",
   phoneHref: "tel:+97455699002",
+  /** Enquiries from the website form go to both inboxes. */
+  emails: ["sales@qatarcanadian.com", "info@qatarcanadian.com"],
 };
 
 /**
@@ -23,8 +25,8 @@ export const company = {
  * The UI renders `${title} ${name}`.
  */
 export const team = [
-  { name: "حازم الجندي", title: "المهندس", role: "الرئيس التنفيذي", photo: "/team/hazem-elgendy-bw.webp" },
   { name: "عبدالله غانم المهندي", title: "السيد", role: "عضو مجلس الإدارة", photo: "/team/abdullah-al-muhannadi.webp" },
+  { name: "حازم الجندي", title: "المهندس", role: "الرئيس التنفيذي", photo: "/team/hazem-elgendy-bw.webp" },
   { name: "أحمد فريد", title: "الدكتور", role: "المدير العام", photo: "/team/ahmed-farid-bw.webp" },
   { name: "محمود الجندي", title: "السيد", role: "عضو مجلس الإدارة", photo: "/team/mahmoud-elgendy.webp" },
 ];
@@ -152,7 +154,6 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
-      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -277,7 +278,6 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
-      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -343,8 +343,8 @@ export const services: Service[] = [
     slug: "landscape-lighting",
     title: "إنارة المواقع",
     subtitle: "تصميم الإنارة للحدائق والأماكن العامة",
-    image: "/images/svc-lighting.webp",
-    alt: "جزيرة المها ليلًا خلال افتتاح لوسيل ونتر وندرلاند",
+    image: "/images/svc-lighting-porto.webp",
+    alt: "أعمدة إنارة على امتداد الحديقة المنسقة على المنصة في بورتو أرابيا، اللؤلؤة",
     summary:
       "إنارة معمارية للمواقع تمدّ استخدام المساحات الخارجية إلى ساعات الليل، وتُبرز المزروعات والأعمال الصلبة.",
     scope: [
@@ -506,32 +506,6 @@ export const featuredProjects: Project[] = [
       "إعادة تركيب المواقف والمناطق المظللة",
       "أعمال الري كاملةً",
       "الأعمال الزراعية والإنشائية الصلبة",
-    ],
-  },
-  {
-    slug: "al-maha-island",
-    name: "جزيرة المها، لوسيل ونتر وندرلاند",
-    short: "جزيرة المها",
-    client: "استثمار فنتشرز",
-    contractor: "أورباكون (UCC)",
-    completed: "أكتوبر 2022",
-    type: "Private",
-    headline: "الزراعة والري في أرجاء الجزيرة",
-    scope: "أعمال الري وتنسيق المواقع، الزراعية والإنشائية الصلبة",
-    description:
-      "أنجزت الشركة القطرية الكندية أعمال تنسيق المواقع في جزيرة المها، ومنها توريد وتركيب شبكات الري، وتوريد وزراعة الأشجار والشجيرات والمغطيات الأرضية والنجيل.",
-    image: "/images/prj-almaha.webp",
-    alt: "جزيرة المها مضاءة ليلًا كما تبدو عبر الماء في لوسيل",
-    wide: "/images/svc-lighting.webp",
-    wideAlt: "جزيرة المها وواجهة لوسيل البحرية ليلًا",
-    location: "لوسيل",
-    figures: [],
-    works: [
-      "توريد وتركيب شبكات الري",
-      "توريد وزراعة الأشجار والشجيرات",
-      "زراعة المغطيات الأرضية",
-      "توريد النجيل وتركيبه",
-      "الأعمال الإنشائية الصلبة",
     ],
   },
   {

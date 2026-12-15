@@ -179,46 +179,6 @@ export const gallery: GalleryPhoto[] = [
     "project": "al-khor-heritage-park"
   },
   {
-    "src": "/gallery/al-maha-island/01.webp",
-    "w": 2400,
-    "h": 1279,
-    "alt": "Night aerial of Al Maha Island lit in blue with fireworks over the Doha skyline",
-    "kind": "aerial",
-    "project": "al-maha-island"
-  },
-  {
-    "src": "/gallery/al-maha-island/02.webp",
-    "w": 2400,
-    "h": 1279,
-    "alt": "Night aerial of Al Maha Island with illuminated funfair, Ferris wheel and fireworks above the bay",
-    "kind": "aerial",
-    "project": "al-maha-island"
-  },
-  {
-    "src": "/gallery/al-maha-island/pf-01.webp",
-    "w": 1703,
-    "h": 1672,
-    "alt": "Aerial view of Al Maha Island fairground with ferris wheel, red roller coaster and big top, Doha skyline behind",
-    "kind": "aerial",
-    "project": "al-maha-island"
-  },
-  {
-    "src": "/gallery/al-maha-island/pf-02.webp",
-    "w": 1248,
-    "h": 869,
-    "alt": "Aerial view of the waterfront lagoon, beach and funfair rides at Al Maha Island with the Lusail skyline",
-    "kind": "aerial",
-    "project": "al-maha-island"
-  },
-  {
-    "src": "/gallery/al-maha-island/pf-05.webp",
-    "w": 1194,
-    "h": 851,
-    "alt": "Rendered aerial view of Al Maha Island peninsula with ferris wheel, colourful rides and shoreline promenade",
-    "kind": "render",
-    "project": "al-maha-island"
-  },
-  {
     "src": "/gallery/al-sadd-stadium/pf-01.webp",
     "w": 1720,
     "h": 1630,

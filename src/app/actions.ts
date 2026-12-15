@@ -1,7 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
-import { isBot, readEnquiry, type EnquiryState } from "@/lib/enquiry";
+import { company } from "@/content/site";
+import { isBot, readEnquiry, type EnquiryState, type EnquiryValues } from "@/lib/enquiry";
 
 // Simple per-IP limit: 5 enquiries per 10 minutes per server instance. A shared store (Redis/KV)
 // should replace it once the site runs on more than one instance.
@@ -29,8 +30,52 @@ export async function submitEnquiry(_prev: EnquiryState, data: FormData): Promis
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   if (limited(ip)) return { status: "error", errors: { form: "rate" }, values };
 
-  // TODO: deliver to the company inbox (email provider or CRM) once chosen.
-  // Log only that an enquiry arrived: personal data stays out of server logs (see the privacy policy).
-  console.info("[enquiry] received", { type: values.type, receivedAt: new Date().toISOString() });
+  const delivered = await deliver(values);
+  // Log only the outcome: personal data stays out of server logs (see the privacy policy).
+  console.info("[enquiry]", { type: values.type, delivered, receivedAt: new Date().toISOString() });
+  if (!delivered) return { status: "error", errors: { form: "delivery" }, values };
   return { status: "sent" };
+}
+
+/*
+  Email delivery through Resend's HTTP API (no SDK). Environment, set on the host:
+  - RESEND_API_KEY: required in production. Without it, development logs and pretends it sent;
+    production reports a delivery error so no enquiry is silently lost.
+  - ENQUIRY_FROM: a sender on a domain verified in Resend, e.g. "Qatar Canadian website <website@qatarcanadian.com>".
+  - ENQUIRY_TO: optional comma-separated override of the inboxes (defaults to company.emails).
+  Reply-To is the visitor's address, so answering the email replies to them directly.
+*/
+async function deliver(v: EnquiryValues): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return process.env.NODE_ENV !== "production";
+
+  const to = (process.env.ENQUIRY_TO?.split(",") ?? company.emails).map((s) => s.trim()).filter(Boolean);
+  const from = process.env.ENQUIRY_FROM ?? "Qatar Canadian website <website@qatarcanadian.com>";
+  const text = [
+    `Enquiry type: ${v.type}`,
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    `Phone: ${v.phone || "not given"}`,
+    `Company: ${v.company || "not given"}`,
+    "",
+    v.message ?? "",
+  ].join("\n");
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to,
+        reply_to: v.email,
+        subject: `Website enquiry: ${v.type} from ${v.name}`,
+        text,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
 }
