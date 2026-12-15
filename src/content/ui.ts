@@ -135,7 +135,7 @@ const en = {
       message: "Tell us a little about the site and scope.",
       tooLong: "This is longer than we can accept. Please shorten it.",
       rate: "Too many requests from this connection. Please wait a minute and try again, or call us.",
-      send: "We could not send your enquiry just now. Please try again in a minute, or call us.",
+      delivery: "Your enquiry could not be sent just now. Please try again, call us on +974 5569 9002 or email sales@qatarcanadian.com.",
     },
   },
   home: {
@@ -145,11 +145,9 @@ const en = {
     ourServices: "Our services",
     reel: [
       { project: "Qatar Racing & Equestrian Club", alt: "Aerial of the Qatar Racing & Equestrian Club racecourse, its turf track and planted infield" },
-      { project: "Al Maha Island, Lusail" },
       { project: "Al-Sadd Stadium" },
       { project: "Qatar Racing & Equestrian Club" },
       { project: "Al-Khor Heritage Park" },
-      { project: "Al Maha Island, Lusail" },
     ],
     statsTitle: "Qatar Canadian in figures",
     stats: [
@@ -226,6 +224,7 @@ const en = {
     title: "Planning a landscape? Talk to us",
     lead: "Quotes, supply orders and pre-qualification requests all go to our projects team.",
     callUs: "Call us",
+    emailUs: "Email us",
     farms: "Farms and nurseries",
     farmsList: "Al-Khor, Umm Birka and Abu Samra",
     sign: "Landscape Technology & Engineering Design, since 2003.",
@@ -461,7 +460,7 @@ const ar: Dict = {
       message: "أخبرنا باختصار عن الموقع ونطاق العمل.",
       tooLong: "النص أطول من الحد المسموح. اختصره من فضلك.",
       rate: "وصلتنا طلبات كثيرة من هذا الاتصال. انتظر دقيقة ثم أعد المحاولة، أو اتصل بنا.",
-      send: "تعذّر إرسال طلبك الآن. أعد المحاولة بعد دقيقة، أو اتصل بنا.",
+      delivery: "تعذّر إرسال طلبك الآن. أعد المحاولة، أو اتصل بنا على الرقم ⁦+974 5569 9002⁩، أو راسلنا على ⁦sales@qatarcanadian.com⁩.",
     },
   },
   home: {
@@ -471,11 +470,9 @@ const ar: Dict = {
     ourServices: "خدماتنا",
     reel: [
       { project: "نادي قطر للسباق والفروسية", alt: "صورة جوية لمضمار نادي قطر للسباق والفروسية ومساره العشبي والمساحة المزروعة داخله" },
-      { project: "جزيرة المها، لوسيل" },
       { project: "استاد السد" },
       { project: "نادي قطر للسباق والفروسية" },
       { project: "حديقة الخور التراثية" },
-      { project: "جزيرة المها، لوسيل" },
     ],
     statsTitle: "القطرية الكندية بالأرقام",
     stats: [
@@ -552,6 +549,7 @@ const ar: Dict = {
     title: "تخطط لمشروع تنسيق موقع؟ تحدث إلينا",
     lead: "تصل طلبات عروض الأسعار وطلبات التوريد وطلبات التأهيل المسبق جميعها إلى فريق المشاريع.",
     callUs: "اتصل بنا",
+    emailUs: "راسلنا",
     farms: "المزارع والمشاتل",
     farmsList: "الخور وأم بركة وأبو سمرة",
     sign: "تقنيات وتصميم هندسة المناظر الطبيعية، منذ 2003.",

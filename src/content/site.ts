@@ -12,6 +12,8 @@ export const company = {
   city: "Doha, Qatar",
   phone: "+974 5569 9002",
   phoneHref: "tel:+97455699002",
+  /** Enquiries from the website form go to both inboxes. */
+  emails: ["sales@qatarcanadian.com", "info@qatarcanadian.com"],
 };
 
 /**
@@ -20,8 +22,8 @@ export const company = {
  * the portfolio's black-and-white portraits until colour ones arrive.
  */
 export const team = [
-  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy-bw.webp" },
   { name: "Abdullah Ghanem Al-Muhannadi", title: "Mr.", role: "Board of directors", photo: "/team/abdullah-al-muhannadi.webp" },
+  { name: "Hazem Elgendy", title: "Eng.", role: "Chief executive officer", photo: "/team/hazem-elgendy-bw.webp" },
   { name: "Ahmed Farid", title: "Dr.", role: "General manager", photo: "/team/ahmed-farid-bw.webp" },
   { name: "Mahmoud Elgendy", title: "Mr.", role: "Board of directors", photo: "/team/mahmoud-elgendy.webp" },
 ];
@@ -169,7 +171,6 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
-      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -294,7 +295,6 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
-      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -360,8 +360,8 @@ export const services: Service[] = [
     slug: "landscape-lighting",
     title: "Landscape lighting",
     subtitle: "Lighting design for gardens and public space",
-    image: "/images/svc-lighting.webp",
-    alt: "Al Maha Island at night during the Lusail Winter Wonderland opening",
+    image: "/images/svc-lighting-porto.webp",
+    alt: "Lamp posts lining the planted podium garden at Porto Arabia, The Pearl",
     summary:
       "Architectural landscape lighting that extends the use of outdoor areas into the night and highlights planting and hardscape.",
     scope: [
@@ -547,32 +547,6 @@ export const featuredProjects: Project[] = [
       "Re-installation of parking and shading areas",
       "Full irrigation works",
       "Soft and hard landscape works",
-    ],
-  },
-  {
-    slug: "al-maha-island",
-    name: "Al Maha Island, Lusail Winter Wonderland",
-    short: "Al Maha Island",
-    client: "Estithmar Ventures",
-    contractor: "UrbaCon (UCC)",
-    completed: "October 2022",
-    type: "Private",
-    headline: "Island-wide planting and irrigation",
-    scope: "Irrigation and landscape works, soft and hard",
-    description:
-      "Qatar Canadian completed the landscape works for Al Maha Island, including supply and installation of the irrigation networks and of the trees, shrubs, ground cover and carpet grass.",
-    image: "/images/prj-almaha.webp",
-    alt: "Al Maha Island lit up at night across the water in Lusail",
-    wide: "/images/svc-lighting.webp",
-    wideAlt: "Al Maha Island and the Lusail waterfront at night",
-    location: "Lusail",
-    figures: [],
-    works: [
-      "Supply and installation of irrigation networks",
-      "Supply and installation of trees and shrubs",
-      "Ground cover planting",
-      "Carpet grass supply and installation",
-      "Hard landscape works",
     ],
   },
   {

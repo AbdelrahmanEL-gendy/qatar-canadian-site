@@ -30,9 +30,9 @@ export async function submitEnquiry(_prev: EnquiryState, data: FormData): Promis
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   if (limited(ip)) return { status: "error", errors: { form: "rate" }, values };
 
-  // Emails the enquiry to the sales inbox (screened for spam and sales pitches first).
+  // Emails the enquiry to sales@ and info@ (screened for spam and sales pitches first).
   // Logs carry no personal data (see the privacy policy).
   const lang = data.get("lang") === "ar" ? "ar" : "en";
-  if (!(await deliver(values, lang))) return { status: "error", errors: { form: "send" }, values };
+  if (!(await deliver(values, lang))) return { status: "error", errors: { form: "delivery" }, values };
   return { status: "sent" };
 }

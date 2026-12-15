@@ -36,6 +36,18 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               </a>
             </div>
             <div>
+              <p className="t-label text-sage-600">{c.emailUs}</p>
+              <ul className="mt-2 space-y-1">
+                {company.emails.map((e) => (
+                  <li key={e}>
+                    <a href={`mailto:${e}`} dir="ltr" className="font-semibold text-forest-900 underline-offset-4 hover:text-forest-700 hover:underline">
+                      {e}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
               <p className="t-label text-sage-600">{t.common.headOffice}</p>
               <p className="mt-2 font-semibold text-forest-900">{company.city}</p>
             </div>

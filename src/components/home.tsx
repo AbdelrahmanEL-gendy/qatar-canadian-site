@@ -11,11 +11,9 @@ type L = { lang: string };
 
 const reel = [
   { src: "/images/reel/qrec-oval-green.webp", position: "50% 46%", mobilePosition: "12% 50%" },
-  { src: "/images/reel/al-maha-day.webp", position: "42% 62%" },
   { src: "/images/reel/al-sadd-pitch.webp", position: "62% 50%", mobilePosition: "30% 50%" },
   { src: "/images/reel/qrec-turf-green.webp", position: "45% 45%", mobilePosition: "78% 50%" },
   { src: "/images/reel/al-khor-park-green.webp", position: "45% 50%" },
-  { src: "/images/reel/al-maha-night.webp", position: "58% 62%", mobilePosition: "46% 70%" },
 ];
 
 /* 1. Hero: copy anchored bottom-start over the drifting aerial */

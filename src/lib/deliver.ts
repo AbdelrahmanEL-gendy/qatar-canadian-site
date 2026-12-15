@@ -2,21 +2,23 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { Resend } from "resend";
 import { z } from "zod";
+import { company } from "@/content/site";
 import type { EnquiryValues } from "./enquiry";
 
 /**
- * Lead delivery: every enquiry from a person is emailed to the sales inbox. Claude reads it first
+ * Lead delivery: every enquiry from a person is emailed to the company inboxes. Claude reads it first
  * and labels it; sales pitches and spam still arrive, but tagged in the subject so a mislabelled
  * lead is never lost and an Outlook rule can file the rest.
  *
  * Env (Vercel project settings):
- *   RESEND_API_KEY     required to send
- *   ENQUIRY_TO         default sales@qatarcanadian.com
+ *   RESEND_API_KEY     required in production; without it development pretends it sent and
+ *                      production reports a delivery error, so no enquiry is silently lost
+ *   ENQUIRY_TO         optional comma-separated inboxes (default company.emails: sales@ and info@)
  *   ENQUIRY_FROM       default "Qatar Canadian website <website@qatarcanadian.com>" (domain verified in Resend)
  *   ANTHROPIC_API_KEY  optional; without it every enquiry is treated as a lead
  */
 
-const TO = process.env.ENQUIRY_TO || "sales@qatarcanadian.com";
+const TO = (process.env.ENQUIRY_TO?.split(",") ?? company.emails).map((s) => s.trim()).filter(Boolean);
 const FROM = process.env.ENQUIRY_FROM || "Qatar Canadian website <website@qatarcanadian.com>";
 
 export type Verdict = "lead" | "sales_pitch" | "spam";
@@ -71,10 +73,11 @@ export async function classify(v: EnquiryValues): Promise<{ verdict: Verdict; re
 
 const TAG: Record<Verdict, string> = { lead: "", sales_pitch: "[Filtered: sales pitch] ", spam: "[Filtered: spam] " };
 
-/** Emails the enquiry to the sales inbox. Returns false when it could not be sent. */
+/** Emails the enquiry to the company inboxes. Returns false when it could not be sent. */
 export async function deliver(v: EnquiryValues, lang: string): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
+    if (process.env.NODE_ENV !== "production") return true;
     console.error("[enquiry] RESEND_API_KEY is not set; enquiry not delivered");
     return false;
   }
@@ -99,7 +102,7 @@ export async function deliver(v: EnquiryValues, lang: string): Promise<boolean> 
     `Reply to this email to answer ${v.name} directly.`,
   ].join("\n");
 
-  const { error } = await new Resend(key).emails.send({ from: FROM, to: [TO], replyTo: v.email, subject, text });
+  const { error } = await new Resend(key).emails.send({ from: FROM, to: TO, replyTo: v.email, subject, text });
   if (error) {
     console.error("[enquiry] email failed", { name: error.name });
     return false;
