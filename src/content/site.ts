@@ -171,6 +171,7 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
+      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -295,6 +296,7 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
+      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -606,6 +608,32 @@ export const featuredProjects: Project[] = [
 
 /** Further portfolio case studies (portfolio pp. 36-53), with years from the project record. */
 export const moreProjects: Project[] = [
+  {
+    slug: "al-maha-island",
+    name: "Al Maha Island, Lusail Winter Wonderland",
+    short: "Al Maha Island",
+    client: "Estithmar Ventures",
+    contractor: "UrbaCon (UCC)",
+    completed: "October 2022",
+    type: "Private",
+    headline: "Island-wide planting and irrigation",
+    scope: "Irrigation and landscape works, soft and hard",
+    description:
+      "Qatar Canadian completed the landscape works for Al Maha Island, including supply and installation of the irrigation networks and of the trees, shrubs, ground cover and carpet grass.",
+    image: "/images/prj-almaha-beach.webp",
+    alt: "Aerial of the beach, palm rows and tree-lined planting at Al Maha Island, Lusail",
+    wide: "/images/prj-almaha-beach-wide.webp",
+    wideAlt: "Al Maha Island beachfront from the air, with palm rows along the promenade and tree-planted car parks behind",
+    location: "Lusail",
+    figures: [],
+    works: [
+      "Supply and installation of irrigation networks",
+      "Supply and installation of trees and shrubs",
+      "Ground cover planting",
+      "Carpet grass supply and installation",
+      "Hard landscape works",
+    ],
+  },
   {
     slug: "lusail-palaces",
     name: "Lusail Palaces",

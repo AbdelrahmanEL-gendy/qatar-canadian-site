@@ -154,6 +154,7 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
+      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -278,6 +279,7 @@ export const services: Service[] = [
     ],
     projects: [
       "qatar-racing-equestrian-club",
+      "al-maha-island",
       "luqutifya-box-park",
       "al-bidda-park",
       "al-khor-heritage-park",
@@ -565,6 +567,32 @@ export const featuredProjects: Project[] = [
 
 /** Further portfolio case studies (portfolio pp. 36-53), with years from the project record. */
 export const moreProjects: Project[] = [
+  {
+    slug: "al-maha-island",
+    name: "جزيرة المها، لوسيل ونتر وندرلاند",
+    short: "جزيرة المها",
+    client: "استثمار فنتشرز",
+    contractor: "أورباكون (UCC)",
+    completed: "أكتوبر 2022",
+    type: "Private",
+    headline: "الزراعة والري في أرجاء الجزيرة",
+    scope: "أعمال الري وتنسيق المواقع، الزراعية والإنشائية الصلبة",
+    description:
+      "أنجزت الشركة القطرية الكندية أعمال تنسيق المواقع في جزيرة المها، ومنها توريد وتركيب شبكات الري، وتوريد وزراعة الأشجار والشجيرات والمغطيات الأرضية والنجيل.",
+    image: "/images/prj-almaha-beach.webp",
+    alt: "صورة جوية للشاطئ وصفوف النخيل والأشجار المزروعة في جزيرة المها، لوسيل",
+    wide: "/images/prj-almaha-beach-wide.webp",
+    wideAlt: "الواجهة الشاطئية لجزيرة المها من الجو، مع صفوف النخيل على امتداد الممشى ومواقف سيارات مزروعة بالأشجار خلفها",
+    location: "لوسيل",
+    figures: [],
+    works: [
+      "توريد وتركيب شبكات الري",
+      "توريد وزراعة الأشجار والشجيرات",
+      "زراعة المغطيات الأرضية",
+      "توريد النجيل وتركيبه",
+      "الأعمال الإنشائية الصلبة",
+    ],
+  },
   {
     slug: "lusail-palaces",
     name: "قصور لوسيل",
