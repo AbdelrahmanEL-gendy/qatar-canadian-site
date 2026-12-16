@@ -10,8 +10,8 @@ export const company = {
   tagline: "Landscape Technology & Engineering Design",
   founded: 2003,
   city: "Doha, Qatar",
-  phone: "+974 5569 9002",
-  phoneHref: "tel:+97455699002",
+  phone: "+974 7449 1433",
+  phoneHref: "tel:+97474491433",
   /** Enquiries from the website form go to both inboxes. */
   emails: ["sales@qatarcanadian.com", "info@qatarcanadian.com"],
 };

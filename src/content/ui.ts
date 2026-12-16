@@ -46,7 +46,7 @@ const en = {
       },
       contact: {
         title: "Contact us and request a quote",
-        description: "Request a quote for landscape design, contracting, carpet grass supply or maintenance in Qatar. Call +974 5569 9002.",
+        description: "Request a quote for landscape design, contracting, carpet grass supply or maintenance in Qatar. Call +974 7449 1433.",
       },
       privacy: {
         title: "Privacy policy",
@@ -135,7 +135,7 @@ const en = {
       message: "Tell us a little about the site and scope.",
       tooLong: "This is longer than we can accept. Please shorten it.",
       rate: "Too many requests from this connection. Please wait a minute and try again, or call us.",
-      delivery: "Your enquiry could not be sent just now. Please try again, call us on +974 5569 9002 or email sales@qatarcanadian.com.",
+      delivery: "Your enquiry could not be sent just now. Please try again, call us on +974 7449 1433 or email sales@qatarcanadian.com.",
     },
   },
   home: {
@@ -371,7 +371,7 @@ const ar: Dict = {
       },
       contact: {
         title: "تواصل معنا واطلب عرض سعر",
-        description: "اطلب عرض سعر لتصميم المناظر الطبيعية أو مقاولات تنسيق المواقع أو توريد النجيل أو الصيانة في قطر. اتصل على ⁦+974 5569 9002⁩.",
+        description: "اطلب عرض سعر لتصميم المناظر الطبيعية أو مقاولات تنسيق المواقع أو توريد النجيل أو الصيانة في قطر. اتصل على ⁦+974 7449 1433⁩.",
       },
       privacy: {
         title: "سياسة الخصوصية",
@@ -460,7 +460,7 @@ const ar: Dict = {
       message: "أخبرنا باختصار عن الموقع ونطاق العمل.",
       tooLong: "النص أطول من الحد المسموح. اختصره من فضلك.",
       rate: "وصلتنا طلبات كثيرة من هذا الاتصال. انتظر دقيقة ثم أعد المحاولة، أو اتصل بنا.",
-      delivery: "تعذّر إرسال طلبك الآن. أعد المحاولة، أو اتصل بنا على الرقم ⁦+974 5569 9002⁩، أو راسلنا على ⁦sales@qatarcanadian.com⁩.",
+      delivery: "تعذّر إرسال طلبك الآن. أعد المحاولة، أو اتصل بنا على الرقم ⁦+974 7449 1433⁩، أو راسلنا على ⁦sales@qatarcanadian.com⁩.",
     },
   },
   home: {

@@ -14,8 +14,8 @@ export const company = {
   tagline: "تقنيات وتصميم هندسة المناظر الطبيعية",
   founded: 2003,
   city: "الدوحة، قطر",
-  phone: "+974 5569 9002",
-  phoneHref: "tel:+97455699002",
+  phone: "+974 7449 1433",
+  phoneHref: "tel:+97474491433",
   /** Enquiries from the website form go to both inboxes. */
   emails: ["sales@qatarcanadian.com", "info@qatarcanadian.com"],
 };

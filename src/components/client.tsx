@@ -452,8 +452,8 @@ export function DotCarousel({ children, count, label }: { children: ReactNode; c
 
 /* ---------- Enquiry form ---------- */
 
-const PHONE = "+974 5569 9002";
-const PHONE_HREF = "tel:+97455699002";
+const PHONE = "+974 7449 1433";
+const PHONE_HREF = "tel:+97474491433";
 const errorClass = "mt-1.5 text-sm text-[#a33a2b]";
 
 export function EnquiryForm({ enquiryTypes }: { enquiryTypes: { value: string; label: string }[] }) {

@@ -107,7 +107,7 @@ const privacyEn: LegalDoc = {
       id: "contact",
       h: "Contact us",
       p: [
-        "For any question about this policy or your personal data, call us on +974 5569 9002, email info@qatarcanadian.com or send a message through the contact page, choosing any enquiry type and mentioning “privacy” in your message.",
+        "For any question about this policy or your personal data, call us on +974 7449 1433, email info@qatarcanadian.com or send a message through the contact page, choosing any enquiry type and mentioning “privacy” in your message.",
       ],
     },
   ],
@@ -209,7 +209,7 @@ const privacyAr: LegalDoc = {
       id: "contact",
       h: "تواصل معنا",
       p: [
-        "لأي استفسار بشأن هذه السياسة أو بياناتك الشخصية، اتصل بنا على الرقم ⁦+974 5569 9002⁩، أو راسلنا على ⁦info@qatarcanadian.com⁩، أو أرسل رسالة عبر صفحة التواصل، مع اختيار أي نوع من أنواع الطلبات وذكر كلمة «الخصوصية» في رسالتك.",
+        "لأي استفسار بشأن هذه السياسة أو بياناتك الشخصية، اتصل بنا على الرقم ⁦+974 7449 1433⁩، أو راسلنا على ⁦info@qatarcanadian.com⁩، أو أرسل رسالة عبر صفحة التواصل، مع اختيار أي نوع من أنواع الطلبات وذكر كلمة «الخصوصية» في رسالتك.",
       ],
     },
   ],
@@ -284,7 +284,7 @@ const termsEn: LegalDoc = {
     {
       id: "contact",
       h: "Contact us",
-      p: ["For questions about these terms, call us on +974 5569 9002, email info@qatarcanadian.com or use the contact page."],
+      p: ["For questions about these terms, call us on +974 7449 1433, email info@qatarcanadian.com or use the contact page."],
     },
   ],
 };
@@ -358,7 +358,7 @@ const termsAr: LegalDoc = {
     {
       id: "contact",
       h: "تواصل معنا",
-      p: ["للاستفسار عن هذه الشروط، اتصل بنا على الرقم ⁦+974 5569 9002⁩، أو راسلنا على ⁦info@qatarcanadian.com⁩، أو استخدم صفحة التواصل."],
+      p: ["للاستفسار عن هذه الشروط، اتصل بنا على الرقم ⁦+974 7449 1433⁩، أو راسلنا على ⁦info@qatarcanadian.com⁩، أو استخدم صفحة التواصل."],
     },
   ],
 };
